@@ -2,830 +2,91 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dieter Schoening — neuroscience, hardware, software, and everything in between.">
-  <meta name="theme-color" content="#ffffff">
-  <title>Dieter. S</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dieter Schoening</title>
+  <meta name="description" content="21 · Greenville, South Carolina">
+  <meta name="theme-color" content="#0b0f0e">
+  <meta property="og:title" content="Dieter Schoening">
+  <meta property="og:description" content="21 · Greenville, South Carolina">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-  <link rel="manifest" href="favicon/site.webmanifest">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg: #ffffff;
-      --bg-elevated: rgba(0, 0, 0, 0.03);
-      --glass: rgba(0, 0, 0, 0.03);
-      --glass-border: rgba(0, 0, 0, 0.06);
-      --glass-hover: rgba(0, 0, 0, 0.06);
-      --text: #1a1a1a;
-      --text-secondary: #555;
-      --text-muted: #999;
-      --accent: #1b5f8a;
-      --accent-hover: #0d3e5f;
-      --neuron-blue: rgba(39, 125, 255, 0.2);
-      --neuron-green: rgba(44, 188, 132, 0.16);
-      --neuron-line: rgba(40, 125, 255, 0.1);
-      --neuron-node: rgba(31, 132, 211, 0.18);
-      --neuron-pulse: rgba(36, 188, 132, 0.18);
-      --field-blend: multiply;
-      --nav-bg: rgba(255, 255, 255, 0.75);
-      --max-w: 640px;
-      --font: 'Syne', sans-serif;
-    }
-
-    html {
-      height: 100%;
-      overflow: hidden;
-      overscroll-behavior: none;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
-      height: 100%;
-      min-height: 100dvh;
-      overflow: hidden;
-      overscroll-behavior: none;
-      touch-action: none;
-      transition: background 0.45s ease, color 0.45s ease;
-    }
-    body[data-theme="dark"] {
-      --bg: #111111;
-      --glass: rgba(255, 255, 255, 0.07);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-hover: rgba(255, 255, 255, 0.12);
-      --text: #f6f2ea;
-      --text-secondary: #c6c0b8;
-      --text-muted: #817a70;
-      --accent: #f4eee2;
-      --accent-hover: #ffffff;
-      --neuron-blue: rgba(88, 154, 255, 0.18);
-      --neuron-green: rgba(85, 220, 161, 0.12);
-      --neuron-line: rgba(116, 175, 255, 0.12);
-      --neuron-node: rgba(108, 204, 255, 0.16);
-      --neuron-pulse: rgba(95, 235, 177, 0.16);
-      --field-blend: screen;
-    }
-
-    /* — Cursor-following gradient fields — */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.38;
-      pointer-events: none;
-      z-index: 0;
-      will-change: transform;
-    }
-    .orb-brutal { width: 550px; height: 550px; background: radial-gradient(circle, rgba(31,95,138,0.56), transparent 70%); }
-    .orb-blue   { width: 650px; height: 650px; background: radial-gradient(circle, rgba(59,130,246,0.65), transparent 70%); }
-    .orb-neural { width: 540px; height: 540px; background: radial-gradient(circle, var(--neuron-blue), var(--neuron-green) 42%, transparent 72%); opacity: 0.3; }
-    .neural-field {
-      position: fixed;
-      inset: -12%;
-      z-index: 0;
-      pointer-events: none;
-      opacity: var(--neuron-opacity, 0.12);
-      mix-blend-mode: multiply;
-      background:
-        radial-gradient(circle at var(--neuron-x, 50%) var(--neuron-y, 50%), var(--neuron-blue), transparent 23%),
-        radial-gradient(circle at calc(var(--neuron-x, 50%) + 9%) calc(var(--neuron-y, 50%) - 7%), var(--neuron-green), transparent 19%);
-      transition: opacity 0.35s ease;
-    }
-    .neural-field::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle, rgba(36, 164, 106, 0.28) 0 1px, transparent 1.8px),
-        linear-gradient(35deg, transparent 0 46%, rgba(39, 125, 255, 0.08) 47% 48%, transparent 49% 100%);
-      background-size: 46px 46px, 92px 92px;
-      mask-image: radial-gradient(circle at var(--neuron-x, 50%) var(--neuron-y, 50%), #000 0 22%, transparent 55%);
-      -webkit-mask-image: radial-gradient(circle at var(--neuron-x, 50%) var(--neuron-y, 50%), #000 0 22%, transparent 55%);
-      transform: translate3d(var(--neuron-drift-x, 0px), var(--neuron-drift-y, 0px), 0);
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    a:hover { color: var(--accent-hover); }
-
-    /* — Layout — */
-    .container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 1;
-      height: 100dvh;
-      overflow: hidden;
-    }
-
-    /* — Hero — */
-    .hero {
-      padding: 5rem 0 0.75rem;
-    }
-    .hero h1 {
-      font-size: clamp(2.4rem, 6.5vw, 3.75rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 0.35rem;
-      color: var(--text);
-      transition: color 0.45s ease, text-shadow 0.45s ease;
-    }
-    .hero h1[role="button"] {
-      cursor: pointer;
-      user-select: none;
-    }
-    .hero h1[role="button"]:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-    .char {
-      display: inline-block;
-      will-change: transform;
-    }
-    @keyframes speedGlitch {
-      0%, 100% {
-        filter: none;
-        text-shadow: none;
-      }
-      18% {
-        filter: contrast(1.08);
-        text-shadow: 1px 0 rgba(0,132,255,0.36), -1px 0 rgba(44,188,132,0.3);
-      }
-      42% {
-        text-shadow: -1px 0 rgba(0,132,255,0.28), 1px 0 rgba(44,188,132,0.24);
-      }
-      64% {
-        filter: contrast(1.04);
-        text-shadow: 0.5px 0 rgba(17,17,17,0.28), -1px 0 var(--accent);
-      }
-    }
-    body.text-glitching .char,
-    body.text-glitching .tagline,
-    body.text-glitching .hero-desc,
-    body.text-glitching .section-title,
-    body.text-glitching .about p,
-    body.text-glitching .tagline-links {
-      animation: speedGlitch 300ms steps(3, end) both;
-    }
-    .hero .tagline {
-      font-size: 1rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* — Sections — */
-    section {
-      padding: 2.75rem 0;
-    }
-    /* Hero flows directly into About — no divider */
-    .hero + section {
-      padding-top: 1.75rem;
-      border-top: none;
-    }
-    section + section {
-      border-top: 1px solid var(--glass-border);
-    }
-
-    .section-title {
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-      margin-bottom: 1.1rem;
-    }
-
-    /* — About — */
-    .about p {
-      color: var(--text-secondary);
-      margin-bottom: 0.9rem;
-      font-size: 0.92rem;
-      line-height: 1.65;
-    }
-    .about p:last-of-type { margin-bottom: 0; }
-
-    /* — Projects — */
-    .projects-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-    .project {
-      padding: 1.1rem 1.4rem;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 14px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: background 0.3s, border-color 0.3s, transform 0.3s;
-    }
-    .project:hover {
-      background: var(--glass-hover);
-      border-color: rgba(0, 0, 0, 0.14);
-      transform: translateY(-2px);
-    }
-    .project-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 0.4rem;
-    }
-    .project h3 {
-      font-size: 1rem;
-      font-weight: 500;
-    }
-    .project h3 a {
-      color: var(--text);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .project h3 a:hover { color: var(--accent); }
-    .project-tags {
-      display: flex;
-      gap: 0.4rem;
-    }
-    .tag {
-      font-size: 0.68rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 100px;
-      background: rgba(0, 0, 0, 0.05);
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-    .project p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    /* — Dropdown project group — */
-    .project-dropdown {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 14px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      overflow: hidden;
-      transition: background 0.3s, border-color 0.3s;
-    }
-    .project-dropdown-toggle {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 1.4rem;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--text);
-      font-family: var(--font);
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: background 0.2s;
-    }
-    .project-dropdown-toggle:hover {
-      background: var(--glass-hover);
-    }
-    .project-dropdown-toggle .dropdown-label {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .project-dropdown-toggle .dropdown-count {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-    .dropdown-chevron {
-      width: 16px;
-      height: 16px;
-      color: var(--text-muted);
-      transition: transform 0.3s;
-    }
-    .project-dropdown.open .dropdown-chevron {
-      transform: rotate(180deg);
-    }
-    .project-dropdown-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease;
-    }
-    .project-dropdown.open .project-dropdown-content {
-      max-height: 600px;
-    }
-    .project-dropdown-content .dropdown-item {
-      padding: 0.75rem 1.5rem;
-      border-top: 1px solid var(--glass-border);
-      transition: background 0.2s;
-    }
-    .project-dropdown-content .dropdown-item:hover {
-      background: rgba(0, 0, 0, 0.05);
-    }
-    .dropdown-item h4 {
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-bottom: 0.15rem;
-    }
-    .dropdown-item h4 a {
-      color: var(--text);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .dropdown-item h4 a:hover { color: var(--accent); }
-    .dropdown-item p {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* — Hack Club dropdown — */
-    .hackclub-dropdown .project-dropdown-content {
-      max-height: 0;
-    }
-    .hackclub-dropdown.open .project-dropdown-content {
-      max-height: 1200px;
-    }
-
-    /* — Hack Club videos — */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 0.75rem;
-      margin-top: 0.75rem;
-    }
-    .video-card {
-      display: block;
-      border-radius: 10px;
-      overflow: hidden;
-      background: rgba(0, 0, 0, 0.03);
-      border: 1px solid var(--glass-border);
-      transition: transform 0.25s, border-color 0.25s;
-    }
-    .video-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(0, 0, 0, 0.15);
-    }
-    .video-card img {
-      width: 100%;
-      display: block;
-      aspect-ratio: 16/9;
-      object-fit: cover;
-    }
-    .video-card span {
-      display: block;
-      font-size: 0.72rem;
-      padding: 0.5rem 0.65rem;
-      color: var(--text-secondary);
-      line-height: 1.35;
-    }
-
-    /* — Tagline social icons — */
-    .tagline-links {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-top: 0.35rem;
-      vertical-align: middle;
-    }
-    .tagline-links a {
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      transition: color 0.2s, transform 0.2s;
-      text-decoration: none;
-    }
-    .tagline-links a:hover {
-      color: var(--text);
-      transform: translateY(-1px);
-    }
-    .tagline-links svg { width: 15px; height: 15px; }
-
-    /* — Hero description line — */
-    .hero-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 0.55rem;
-      line-height: 1.5;
-    }
-
-    /* — Clickable project card — */
-    a.project {
-      display: block;
-      color: inherit;
-      text-decoration: none;
-    }
-    a.project h3 { color: var(--text); }
-    a.project:hover { color: inherit; }
-    a.project:hover h3 { color: var(--accent); }
-
-    #projects {
-      display: none;
-    }
-
-    /* — Responsive / Mobile — */
-    @media (max-width: 600px) {
-      .hero { padding: 2rem 0 0.4rem; }
-    .hero h1 { font-size: clamp(1.9rem, 8.5vw, 2.5rem); margin-bottom: 0.25rem; }
-      .hero .tagline { font-size: 0.9rem; }
-      .hero + section { padding-top: 0.85rem; }
-      section { padding: 1.25rem 0; }
-      .section-title { margin-bottom: 0.65rem; }
-      .about p { font-size: 0.82rem; margin-bottom: 0.45rem; line-height: 1.5; }
-      .projects-list { gap: 0.5rem; }
-      .project { padding: 0.75rem 1rem; }
-      .project-dropdown-toggle { padding: 0.65rem 1rem; }
-      .project-header { flex-direction: column; gap: 0.25rem; }
-      .video-grid { grid-template-columns: 1fr 1fr; }
-      .project, .project-dropdown { border-radius: 10px; backdrop-filter: none; -webkit-backdrop-filter: none; }
-      .container { padding: 0 1.1rem; }
-      .tagline-links { gap: 0.6rem; }
-    }
-    /* — Mobile orbs: CSS animation instead of JS rAF — */
-    @media (hover: none) {
-      .orb { filter: blur(60px); opacity: 0.28; }
-      .orb-brutal { animation: mOrbA 14s ease-in-out infinite; }
-      .orb-blue   { animation: mOrbB 18s ease-in-out infinite; }
-      .orb-neural { animation: mOrbC 11s ease-in-out infinite; }
-      .neural-field { opacity: 0.1; }
-    }
-    @keyframes mOrbA {
-      0%, 100% { transform: translate(5vw, 8vh); }
-      50%      { transform: translate(55vw, 38vh); }
-    }
-    @keyframes mOrbB {
-      0%, 100% { transform: translate(65vw, 5vh); }
-      50%      { transform: translate(15vw, 52vh); }
-    }
-    @keyframes mOrbC {
-      0%, 100% { transform: translate(38vw, 58vh); }
-      50%      { transform: translate(8vw, 18vh); }
-    }
-
-    /* Tap-friendly touch targets */
-    .project-dropdown-toggle { min-height: 44px; }
-
-    /* — Scroll reveal — */
-    @media (prefers-reduced-motion: no-preference) {
-      .reveal {
-        opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 0.6s ease, transform 0.6s ease;
-      }
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .reveal:nth-child(2) { transition-delay: 0.06s; }
-      .reveal:nth-child(3) { transition-delay: 0.12s; }
-      .reveal:nth-child(4) { transition-delay: 0.18s; }
-      .reveal:nth-child(5) { transition-delay: 0.24s; }
-      .reveal:nth-child(6) { transition-delay: 0.30s; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>#gl { display: none !important; } #cover { background-image: var(--still) !important; }</style></noscript>
 </head>
 <body>
 
-  <!-- Cursor-following gradient fields -->
-  <div class="orb orb-brutal" id="orb1"></div>
-  <div class="orb orb-blue" id="orb2"></div>
-  <div class="orb orb-neural" id="orb3"></div>
-  <div class="neural-field" id="neural-field" aria-hidden="true"></div>
+  <main id="home">
 
-  <div class="container">
-
-    <!-- Hero -->
-    <section class="hero">
-      <h1 id="hero-title" class="reveal" role="button" tabindex="0" aria-label="Change theme colors">Dieter Schoening</h1>
-      <p class="tagline reveal"><span id="age-display">21</span> · San Francisco</p>
-      <!-- <p class="hero-desc reveal">Interested in capturing consciousness from the inside out.</p> -->
-    </section>
-
-    <!-- About -->
-    <section id="about" class="about">
-      <h2 class="section-title reveal">tldr</h2>
-
-      <p class="reveal">I grew up with early access to a computer learning Photoshop by 9 and then discovered Blender (3d design software) that led to me working with content creators in the millions of subscribers.</p>
-
-      <p class="reveal">At 14 I started my own anime clothing brand, <a href="https://www.instagram.com/minimalmaru" target="_blank" rel="noopener noreferrer">Minimaru</a>, which scaled past $1.3M in revenue within a year and a half through viral marketing. By 17 I was burnt out and started learning to code, eventually building <a href="https://www.serenidad.app/" target="_blank" rel="noopener noreferrer">Serenidad</a> with my best friend.</p>
-
-      <p class="reveal">I took a gap year, moved to Vermont to work at <a href="https://hackclub.com" target="_blank" rel="noopener noreferrer">Hack Club</a> leading socials to 100k and filming epic documentaries. Then spent 2 months in a remote cabin in Saitama, JP building ai gen story boarding tools and later moved back to San Francisco apart of <a href="https://nautilus.quest/" target="_blank" rel="noopener noreferrer">Nautilus</a>, a 3-month residency for polymaths. Now studying Neuroscience and working at stealth start up growing human brains.</p>
-
-      <div class="tagline-links reveal">
-        <a href="https://twitter.com/dieterzsh" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-        <a href="https://github.com/Deetschoe" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-        <a href="mailto:dieter@serenidad.app" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+    <!-- the strip across the top: slow colour (main.js draws it) with your name on it -->
+    <header id="cover">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="title">
+        <h1>Dieter Schoening</h1>
+        <p class="meta"><span id="age">21</span> · Greenville, South Carolina</p>
       </div>
-    </section>
+    </header>
 
-    <!-- Projects -->
-    <section id="projects" hidden aria-hidden="true">
-      <h2 class="section-title reveal">Past Projects</h2>
-      <div class="projects-list">
+    <!-- ======================= the words: edit freely ======================= -->
+    <div class="cols">
 
-        <a href="https://kodan-beta.vercel.app/" target="_blank" rel="noopener noreferrer" class="project reveal">
-          <div class="project-header">
-            <h3>Kodan</h3>
-            <div class="project-tags"><span class="tag">ai</span><span class="tag">anime</span></div>
-          </div>
-          <p>AI anime storyboarding platform. Built over 2 months in rural Japan.</p>
-        </a>
+      <!-- a link with class="hue" and a colour name (blue, orange, purple, green) is written in that colour;
+           a link without it stays white. The colours themselves are at the top of style.css. -->
+      <section class="bio">
+        <p>I grew up on pirated Adobe software, learning Photoshop at 9 and discovering Blender by 13, which led to me working with content creators in the millions of subscribers. At 14 I started an anime clothing brand, <a class="hue blue" href="https://www.instagram.com/minimalmaru" target="_blank" rel="noopener noreferrer">Minimaru</a>, which scaled to 40,000 orders shipping globally within a year and a half through viral marketing.</p>
 
-        <a href="https://www.instagram.com/minimalmaru" target="_blank" rel="noopener noreferrer" class="project reveal">
-          <div class="project-header">
-            <h3>Minimaru</h3>
-            <div class="project-tags"><span class="tag">ecommerce</span><span class="tag">content</span></div>
-          </div>
-          <p>Anime clothing brand. Started at 14, scaled to $1.3M and 34,000+ orders worldwide.</p>
-        </a>
+        <p>By 17 I got burnt out and started learning to code on the side, building <a class="hue orange" href="https://www.serenidad.app/" target="_blank" rel="noopener noreferrer">Serenidad</a> with my best friend: a new project every weekend, recorded as a podcast. After high school I moved out to Burlington, Vermont, filming <a href="https://www.youtube.com/playlist?list=PLVE3GcyEVmmU" target="_blank" rel="noopener noreferrer">epic documentaries</a> at <a class="hue purple" href="https://hackclub.com" target="_blank" rel="noopener noreferrer">Hack Club</a> and leading their social media to 100k followers. Then I left to figure out what to dedicate the next decade of work to. I spent some time in rural Saitama, JP on ai video gen tools, came back to San Francisco and fell in love with biology, joining <a href="https://www.engram.co/" target="_blank" rel="noopener noreferrer">Engram</a> as its first hire and differentiating neurons in the wet lab.</p>
 
-        <!-- Hack Club dropdown -->
-        <div class="project-dropdown hackclub-dropdown reveal">
-          <button class="project-dropdown-toggle" onclick="this.parentElement.classList.toggle('open')">
-            <div class="dropdown-label">
-              Hack Club — 100K Followers
-              <span class="dropdown-count">6 videos</span>
-            </div>
-            <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="project-dropdown-content">
-            <div class="dropdown-item">
-              <p>Graduated early, took a gap year to produce videos and grow socials for <a href="https://hackclub.com" target="_blank" rel="noopener noreferrer">Hack Club</a>.</p>
-              <div class="video-grid">
-                <a href="https://www.youtube.com/watch?v=ufMUJ9D1fi8" target="_blank" rel="noopener noreferrer" class="video-card">
-                  <img src="https://img.youtube.com/vi/ufMUJ9D1fi8/mqdefault.jpg" alt="" loading="lazy">
-                  <span>The World's First Hikeathon</span>
-                </a>
-                <a href="https://www.youtube.com/watch?v=HB-dtnXu_a8" target="_blank" rel="noopener noreferrer" class="video-card">
-                  <img src="https://img.youtube.com/vi/HB-dtnXu_a8/mqdefault.jpg" alt="" loading="lazy">
-                  <span>This Car Should Not Be Legal</span>
-                </a>
-                <a href="https://www.youtube.com/watch?v=UZEm5lONg7g" target="_blank" rel="noopener noreferrer" class="video-card">
-                  <img src="https://img.youtube.com/vi/UZEm5lONg7g/mqdefault.jpg" alt="" loading="lazy">
-                  <span>Leaders Summit 2024</span>
-                </a>
-                <a href="https://www.youtube.com/watch?v=xXIxwV7bQTw" target="_blank" rel="noopener noreferrer" class="video-card">
-                  <img src="https://img.youtube.com/vi/xXIxwV7bQTw/mqdefault.jpg" alt="" loading="lazy">
-                  <span>Inside a High School Coding Club</span>
-                </a>
-                <a href="https://www.youtube.com/watch?v=XTUaXv9hVXE" target="_blank" rel="noopener noreferrer" class="video-card">
-                  <img src="https://img.youtube.com/vi/XTUaXv9hVXE/mqdefault.jpg" alt="" loading="lazy">
-                  <span>We Built a Human Sized Microwave</span>
-                </a>
-                <a href="https://www.youtube.com/watch?v=hLCCbJw6Osg" target="_blank" rel="noopener noreferrer" class="video-card">
-                  <img src="https://img.youtube.com/vi/hLCCbJw6Osg/mqdefault.jpg" alt="" loading="lazy">
-                  <span>Why There Aren't More Women in Tech</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p>At the end of 2026 I decided to start <a class="hue green" href="https://www.vrtl.bio/" target="_blank" rel="noopener noreferrer">VrtlBio</a>, trying to build the biggest open biological dataset online by running new experiments on human cells every 3 months and open sourcing the data. I'm really interested in longevity, space, brain-computer interfaces, quantum physics and lab automation.</p>
+      </section>
 
-        <!-- Hardware & Games dropdown -->
-        <div class="project-dropdown reveal">
-          <button class="project-dropdown-toggle" onclick="this.parentElement.classList.toggle('open')">
-            <div class="dropdown-label">
-              Hardware & Games
-              <span class="dropdown-count">3 projects</span>
-            </div>
-            <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="project-dropdown-content">
-            <div class="dropdown-item">
-              <h4><a href="https://www.youtube.com/watch?v=9U-3mQOsGNo" target="_blank" rel="noopener noreferrer">Audio Laser Speaker</a></h4>
-              <p>Built a speaker that transmits audio through lasers.</p>
-            </div>
-            <div class="dropdown-item">
-              <h4><a href="https://serenidad-download.vercel.app/" target="_blank" rel="noopener noreferrer">VR Games</a></h4>
-              <p>Built a bunch of VR games in the span of two months.</p>
-            </div>
-            <div class="dropdown-item">
-              <h4><a href="https://projectionmappingtool.vercel.app/" target="_blank" rel="noopener noreferrer">Projection Mapping Tool</a></h4>
-              <p>Projection mapping software for spatial computing.</p>
-            </div>
-          </div>
-        </div>
+      <!-- two lists, both always showing. A row is: the title (a link), then a name or a score on the right.
+           Add or remove <li> rows freely. -->
+      <div class="lists">
+
+        <section class="list">
+          <h2>essays i like</h2>
+          <ul class="rows">
+            <li><a href="https://www.arvindguptatoys.com/arvindgupta/rightsize.pdf" target="_blank" rel="noopener noreferrer">On Being the Right Size</a><span class="val">Haldane</span></li>
+            <li><a href="https://www.cs.virginia.edu/~robins/YouAndYourResearch.html" target="_blank" rel="noopener noreferrer">You and Your Research</a><span class="val">Hamming</span></li>
+            <li><a href="https://nabeelqu.substack.com/p/understanding" target="_blank" rel="noopener noreferrer">How to Understand Things</a><span class="val">Qureshi</span></li>
+            <li><a href="https://www.sam-rodriques.com/post/why-is-progress-in-biology-so-slow" target="_blank" rel="noopener noreferrer">Why Is Progress in Biology So Slow?</a><span class="val">Rodriques</span></li>
+            <li><a href="https://distill.pub/2017/research-debt/" target="_blank" rel="noopener noreferrer">Research Debt</a><span class="val">Olah &amp; Carter</span></li>
+            <li><a href="https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf" target="_blank" rel="noopener noreferrer">How to Read a Paper</a><span class="val">Keshav</span></li>
+          </ul>
+          <p class="more"><a href="https://curius.app/dieter-schoening" target="_blank" rel="noopener noreferrer">follow my Curius ↗</a></p>
+        </section>
+
+        <!-- anime: the title links to its trailer on YouTube, the number is your score out of 10 -->
+        <section class="list">
+          <h2>fav animes</h2>
+          <ul class="rows">
+            <li><a href="https://www.youtube.com/watch?v=YoeP9w5UIlg" target="_blank" rel="noopener noreferrer">One Piece</a><span class="val">9.5</span></li>
+            <li><a href="https://www.youtube.com/watch?v=RuyHIkXdYf8" target="_blank" rel="noopener noreferrer">Your Name.</a><span class="val">9</span></li>
+            <li><a href="https://www.youtube.com/watch?v=NlJZ-YgAt-c" target="_blank" rel="noopener noreferrer">Death Note</a><span class="val">9.5</span></li>
+            <li><span class="two"><a href="https://www.youtube.com/watch?v=fvSKmPdD2a4" target="_blank" rel="noopener noreferrer">JoJo's Bizarre Adventure, part 2</a> <a href="https://www.youtube.com/watch?v=GR6sJfFdB9I" target="_blank" rel="noopener noreferrer">&amp; 3</a></span><span class="val">9.5</span></li>
+            <li><a href="https://www.youtube.com/watch?v=2ei4KpfCOAI" target="_blank" rel="noopener noreferrer">Dr. Stone</a><span class="val">9</span></li>
+            <li><a href="https://www.youtube.com/watch?v=Ab9ztHX-DVg" target="_blank" rel="noopener noreferrer">Code Geass</a><span class="val">8.5</span></li>
+          </ul>
+        </section>
 
       </div>
-    </section>
 
-  </div>
+    </div>
+    <!-- ====================================================================== -->
 
-  <script>
-    history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
+  </main>
 
-    // Age
-    const birthday = new Date(2005, 5, 9); // June 9, 2005
-    const now = new Date();
-    let age = now.getFullYear() - birthday.getFullYear();
-    const m = now.getMonth() - birthday.getMonth();
-    if (m < 0 || (m === 0 && now.getDate() < birthday.getDate())) age--;
-    document.getElementById('age-display').textContent = age;
+  <!-- along the bottom: the icons on the left, the email on the right -->
+  <nav id="dock" aria-label="Links">
+    <span class="icons">
+      <a href="https://twitter.com/dieterzsh" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="https://github.com/Deetschoe" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+    </span>
+    <a class="mail" href="mailto:dieter@vrtl.bio">dieter@vrtl.bio</a>
+  </nav>
 
-    // Desktop-only: cursor-following orbs + magnetic title
-    const isTouchOnly = window.matchMedia('(hover: none)').matches;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const backgroundDrift = { x: 0, y: 0, tx: 0, ty: 0 };
-    const rootStyle = document.documentElement.style;
-    const themeNames = ['', 'dark'];
-    let themeIndex = 0;
-    let neuronSpark = 0;
-    let neuronSparkTarget = 0;
-
-    function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
-    function lerp(a, b, t) { return a + (b - a) * t; }
-    function pushBackground(dx, dy, strength = 0.45) {
-      backgroundDrift.tx = clamp(backgroundDrift.tx - dx * strength, -180, 180);
-      backgroundDrift.ty = clamp(backgroundDrift.ty - dy * strength, -180, 180);
-    }
-    function cycleTheme() {
-      themeIndex = (themeIndex + 1) % themeNames.length;
-      if (themeNames[themeIndex]) {
-        document.body.dataset.theme = themeNames[themeIndex];
-      } else {
-        document.body.removeAttribute('data-theme');
-      }
-    }
-
-    const themeToggle = document.getElementById('hero-title');
-    themeToggle.addEventListener('click', cycleTheme);
-    themeToggle.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        cycleTheme();
-      }
-    });
-
-    window.addEventListener('wheel', e => {
-      e.preventDefault();
-      pushBackground(e.deltaX, e.deltaY);
-    }, { passive: false });
-
-    window.addEventListener('keydown', e => {
-      if (e.target === themeToggle) return;
-      const nudges = {
-        ArrowUp: [0, -70],
-        ArrowDown: [0, 70],
-        ArrowLeft: [-70, 0],
-        ArrowRight: [70, 0],
-        PageUp: [0, -120],
-        PageDown: [0, 120],
-        Space: [0, 120],
-      };
-      const nudge = nudges[e.code] || nudges[e.key];
-      if (!nudge) return;
-      e.preventDefault();
-      pushBackground(nudge[0], nudge[1], 1);
-    });
-
-    window.addEventListener('load', () => window.scrollTo(0, 0), { once: true });
-
-    const textGlitchTargets = '#hero-title, .tagline, .hero-desc, .section-title, .about p, .about a';
-    let lastMove = null;
-    let lastGlitch = 0;
-    let glitchTimer = null;
-
-    function triggerTextGlitch() {
-      if (reducedMotion) return;
-      const now = performance.now();
-      if (now - lastGlitch < 280) return;
-      lastGlitch = now;
-      document.body.classList.add('text-glitching');
-      clearTimeout(glitchTimer);
-      glitchTimer = setTimeout(() => document.body.classList.remove('text-glitching'), 340);
-    }
-
-    document.addEventListener('mousemove', e => {
-      const now = performance.now();
-      rootStyle.setProperty('--neuron-x', `${(e.clientX / window.innerWidth * 100).toFixed(2)}%`);
-      rootStyle.setProperty('--neuron-y', `${(e.clientY / window.innerHeight * 100).toFixed(2)}%`);
-      if (lastMove) {
-        const dt = Math.max(1, now - lastMove.t);
-        const dx = e.clientX - lastMove.x;
-        const dy = e.clientY - lastMove.y;
-        const speed = Math.sqrt(dx * dx + dy * dy) / dt;
-        rootStyle.setProperty('--neuron-drift-x', `${clamp(dx * 0.25, -8, 8).toFixed(2)}px`);
-        rootStyle.setProperty('--neuron-drift-y', `${clamp(dy * 0.25, -8, 8).toFixed(2)}px`);
-        neuronSparkTarget = clamp(speed / 3.5, 0, 1);
-        if (speed > 1.45 && e.target.closest(textGlitchTargets)) {
-          triggerTextGlitch();
-        }
-      }
-      lastMove = { x: e.clientX, y: e.clientY, t: now };
-    }, { passive: true });
-
-    if (!isTouchOnly) {
-      const orb1 = document.getElementById('orb1');
-      const orb2 = document.getElementById('orb2');
-      const orb3 = document.getElementById('orb3');
-      let mouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
-      let pos1 = { x: 0.15, y: 0.25 };
-      let pos2 = { x: 0.75, y: 0.15 };
-      let pos3 = { x: 0.5,  y: 0.75 };
-
-      document.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-
-      function animOrbs() {
-        const nx = mouse.x / window.innerWidth;
-        const ny = mouse.y / window.innerHeight;
-        backgroundDrift.x = lerp(backgroundDrift.x, backgroundDrift.tx, 0.08);
-        backgroundDrift.y = lerp(backgroundDrift.y, backgroundDrift.ty, 0.08);
-        backgroundDrift.tx *= 0.94;
-        backgroundDrift.ty *= 0.94;
-        neuronSpark = lerp(neuronSpark, neuronSparkTarget, 0.08);
-        neuronSparkTarget *= 0.92;
-        rootStyle.setProperty('--neuron-spark', neuronSpark.toFixed(3));
-        rootStyle.setProperty('--neuron-opacity', (0.12 + neuronSpark * 0.08).toFixed(3));
-        pos1.x = lerp(pos1.x, nx * 0.85 + 0.05, 0.032);
-        pos1.y = lerp(pos1.y, ny * 0.85 + 0.05, 0.032);
-        pos2.x = lerp(pos2.x, (1 - nx) * 0.75 + 0.15, 0.018);
-        pos2.y = lerp(pos2.y, ny * 0.75 + 0.1,  0.018);
-        pos3.x = lerp(pos3.x, nx * 0.55 + 0.25, 0.055);
-        pos3.y = lerp(pos3.y, (1 - ny) * 0.75 + 0.1, 0.055);
-        const W = window.innerWidth, H = window.innerHeight;
-        orb1.style.transform = `translate(${pos1.x * W - 275 + backgroundDrift.x}px, ${pos1.y * H - 275 + backgroundDrift.y}px)`;
-        orb2.style.transform = `translate(${pos2.x * W - 325 - backgroundDrift.x * 0.72}px, ${pos2.y * H - 325 + backgroundDrift.y * 0.48}px)`;
-        orb3.style.transform = `translate(${pos3.x * W - 250 + backgroundDrift.x * 0.35}px, ${pos3.y * H - 250 - backgroundDrift.y * 0.66}px)`;
-        requestAnimationFrame(animOrbs);
-      }
-      animOrbs();
-
-      // Magnetic title — split chars after fonts are ready
-      document.fonts.ready.then(() => {
-        const titleEl = document.getElementById('hero-title');
-        const heroText = 'Dieter Schoening';
-        titleEl.innerHTML = '';
-        for (const c of heroText) {
-          if (c === ' ') { titleEl.appendChild(document.createTextNode('\u00a0')); }
-          else {
-            const s = document.createElement('span');
-            s.className = 'char';
-            s.textContent = c;
-            titleEl.appendChild(s);
-          }
-        }
-
-        const chars = [...titleEl.querySelectorAll('.char')];
-        const springs = chars.map(() => ({ vx: 0, vy: 0, ox: 0, oy: 0 }));
-        const STIFFNESS = 0.14, DAMPING = 0.72, REPEL_RADIUS = 130, REPEL_STRENGTH = 20;
-
-        function animChars() {
-          chars.forEach((char, i) => {
-            const rect = char.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const dx = mouse.x - (cx + springs[i].ox);
-            const dy = mouse.y - (cy + springs[i].oy);
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            let fx = 0, fy = 0;
-            if (dist < REPEL_RADIUS && dist > 0) {
-              const force = (1 - dist / REPEL_RADIUS) * REPEL_STRENGTH;
-              fx = -(dx / dist) * force;
-              fy = -(dy / dist) * force;
-            }
-            fx -= springs[i].ox * STIFFNESS;
-            fy -= springs[i].oy * STIFFNESS;
-            springs[i].vx = (springs[i].vx + fx) * DAMPING;
-            springs[i].vy = (springs[i].vy + fy) * DAMPING;
-            springs[i].ox += springs[i].vx;
-            springs[i].oy += springs[i].vy;
-            char.style.transform = `translate(${springs[i].ox.toFixed(2)}px, ${springs[i].oy.toFixed(2)}px)`;
-          });
-          requestAnimationFrame(animChars);
-        }
-        animChars();
-      });
-    }
-
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(el => observer.observe(el));
-  </script>
-
+  <script src="main.js" defer></script>
 </body>
 </html>

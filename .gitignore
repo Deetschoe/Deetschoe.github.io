@@ -1,2 +1,32 @@
 .env
 .DS_Store
+
+# ---------------------------------------------------------------------------
+# Photos never go to GitHub. The site doesn't show any (the globe is gone),
+# so nothing below is needed by the live page. Don't remove these lines.
+# ---------------------------------------------------------------------------
+
+# the ~10GB of originals
+photos/
+
+# every resized copy that was generated from them
+thumbs/
+web/
+atlas/
+atlas-s/
+
+# data made from the photos: file names, dates and GPS (manifest), which photos were picked (edits),
+# and the places list the globe used (content). mapdata was the globe's coastline dots.
+assets/manifest.js
+assets/edits.js
+assets/content.js
+assets/mapdata.js
+
+# the scripts that scanned and resized the photos, and the "edit photos" picker
+build-assets.sh
+tools/exif-scan.mjs
+tools/bake-map.mjs
+tools/edit-photos.js
+
+# blog/ = the old blog. not linked from the site any more and not published. delete this line to bring it back.
+blog/
