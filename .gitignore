@@ -1,6 +1,9 @@
 .env
 .DS_Store
 
+# editor settings stay on this machine
+.vscode/
+
 # ---------------------------------------------------------------------------
 # Photos never go to GitHub. The site doesn't show any (the globe is gone),
 # so nothing below is needed by the live page. Don't remove these lines.
