@@ -13,7 +13,7 @@
   --bright: #8ef0c0;
 
   /* the strip's other colours, light enough to read as words: for the links to things I built (class="hue ...") */
-  --blue: #86b6ff;
+  --blue: #3dcbee;
   --orange: #ff9a70;
   --purple: #b5aaff;
 
@@ -123,6 +123,7 @@ h1 { margin: 0; font-size: clamp(28px, 3.5vw, 54px); font-weight: 600; line-heig
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 .bio a:hover { text-decoration-color: currentColor; }
+.bio .nb { white-space: nowrap; }          /* a hyphenated word that should not break at its hyphen */
 /* the things I built, each in one of the strip's colours */
 .bio a.hue { color: var(--c); text-decoration-color: color-mix(in srgb, var(--c) 50%, transparent); }      /* (delete "color: var(--c);" for white words with only the underline in colour) */
 .bio a.hue:hover { color: color-mix(in srgb, var(--c) 62%, #fff); text-decoration-color: currentColor; }
@@ -130,6 +131,9 @@ h1 { margin: 0; font-size: clamp(28px, 3.5vw, 54px); font-weight: 600; line-heig
 .hue.orange { --c: var(--orange); }
 .hue.purple { --c: var(--purple); }
 .hue.green { --c: var(--green); }
+/* a link that sits back a little: greyer than the words round it */
+.bio a.quiet { color: #b9c1be; text-decoration-color: rgba(185, 193, 190, 0.38); }
+.bio a.quiet:hover { color: var(--ink); text-decoration-color: currentColor; }
 
 /* ------------------------------------------------------------------ the two lists */
 
