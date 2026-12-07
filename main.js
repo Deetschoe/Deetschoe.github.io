@@ -2,8 +2,8 @@
    One page: the words, two lists, and a strip of slow colour across the top.
      - the strip is one small WebGL shader: soft bands of blue, green and red over VrtlBio's near-black,
        with a little fine grain over it. The colours change where they stand: nothing slides across.
-       It leans a little toward the pointer. Where WebGL isn't there (or JavaScript is off) a still
-       gradient stands in for it.
+       It leans a little toward the pointer, and a mouse resting on it draws the colours in toward itself.
+       Where WebGL isn't there (or JavaScript is off) a still gradient stands in for it.
      - on a wide screen the page never scrolls: if the window is short the words shrink a touch.
    The words live in index.html. The colours and sizes live in style.css. */
 (() => {
@@ -61,7 +61,10 @@
      the strip on its own, so no two neighbouring stretches move the same way for long. An edge moves about 5px a
      second on a laptop. The grain holds still, like the tooth of paper.
 
-     The knobs are the four #define lines below. */
+     A mouse over the strip gathers the picture toward itself: near the pointer every pixel shows what would have been
+     a little farther out, so the ribbons bow in toward it and follow it about, a moment behind. (Touch screens: nothing.)
+
+     The knobs are the #define lines below. */
   const FRAG = `
     #ifdef GL_FRAGMENT_PRECISION_HIGH
     precision highp float;
@@ -72,11 +75,14 @@
     uniform float uPx;      // device pixels per CSS pixel
     uniform float uT;       // seconds
     uniform vec2 uM;        // the pointer, -1..1 across the window, eased
+    uniform vec3 uC;        // a mouse over the strip: where (in strip heights from its middle, y up) and how much it counts (0..1), both eased
 
     #define PACE 1.0          // how fast the colours change: 1.5 is half as fast again, 0.5 is half as fast, 0.0 is a still picture
     #define GRAIN 0.8         // how much grain: 0.0 is none, 2.0 is heavy
     #define GRAIN_PACE 0.0    // 0.0 holds the grain still. Above that it shimmers: that many fresh sheets of it a second
     #define STACK 24.0        // pictures in each stack (it comes back round after this many)
+    #define PULL 0.4          // how hard a mouse over the strip draws the colours toward itself: 0.0 is not at all, 0.8 is a lot
+    #define REACH 0.8         // how far round the mouse that reaches, in strip heights
 
     float hash12(vec2 p) {
       vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -108,8 +114,10 @@
     float band(float s, float c, float w) { float d = (s - c) / w; return exp(-d * d); }
 
     void main() {
-      vec2 uv = gl_FragCoord.xy / uRes;
       vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+      vec2 away = p - uC.xy;                                                // from the mouse to this pixel
+      p += away * (PULL * uC.z * exp(-dot(away, away) / (REACH * REACH)));  // look a little farther out: the picture closes in on the mouse
+      float across = p.x * uRes.y / uRes.x;                                 // -0.5 at the left edge, 0.5 at the right
       float t = uT * PACE;
 
       vec2 q = vec2(p.x * 0.5, p.y * 0.85) + uM * vec2(0.07, 0.04);
@@ -117,7 +125,7 @@
       float w2 = soft(q * 1.6 + 1.8 * w1 + 5.2, 0.24 * t + 0.6);            // smaller bends, a new set every four seconds or so
       float w3 = morph(vec2(p.x * 1.9, p.y * 1.5) + 23.0, 0.38 * t + 0.2);   // ripples, smaller and quicker again
 
-      float s = p.y - (uv.x - 0.5) * 0.95 + (w1 - 0.5) * 1.15 + (w2 - 0.5) * 0.44 + (w3 - 0.5) * 0.13 + uM.y * 0.05;
+      float s = p.y - across * 0.95 + (w1 - 0.5) * 1.15 + (w2 - 0.5) * 0.44 + (w3 - 0.5) * 0.13 + uM.y * 0.05;
 
       vec3 c = vec3(0.0);
       c += vec3(0.85, 0.07, 0.03) * band(s, -0.66, 0.15);       // red, lowest
@@ -177,7 +185,7 @@
       const a = gl.getAttribLocation(prog, 'a');
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      uni = { res: gl.getUniformLocation(prog, 'uRes'), px: gl.getUniformLocation(prog, 'uPx'), t: gl.getUniformLocation(prog, 'uT'), m: gl.getUniformLocation(prog, 'uM') };
+      uni = { res: gl.getUniformLocation(prog, 'uRes'), px: gl.getUniformLocation(prog, 'uPx'), t: gl.getUniformLocation(prog, 'uT'), m: gl.getUniformLocation(prog, 'uM'), c: gl.getUniformLocation(prog, 'uC') };
       return true;
     }
     if (!build()) return false;
@@ -185,6 +193,7 @@
     const START = 180;                    // the moment it opens on (seconds into its changes): a layout with all the colours in view
     let clock = 0, last = 0, raf = 0, lost = false, seen = true, shown = false;
     let mx = 0, my = 0, tx = 0, ty = 0;   // the pointer: where the picture leans now, and where it's heading
+    let gx = 0, gy = 0, gk = 0, hx = 0, hy = 0, hk = 0;      // a mouse over the strip: where it gathers the colours and how strongly (g), and where that's heading (h)
 
     function draw() {
       const px = Math.min(devicePixelRatio || 1, 2);
@@ -195,6 +204,7 @@
       gl.uniform1f(uni.px, px);
       gl.uniform1f(uni.t, START + clock);
       gl.uniform2f(uni.m, mx, my);
+      gl.uniform3f(uni.c, gx, gy, gk);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!shown) { shown = true; root.classList.add('gl-on'); }
     }
@@ -205,6 +215,9 @@
       last = now;
       mx += (tx - mx) * 0.05;
       my += (ty - my) * 0.05;
+      gx += (hx - gx) * 0.14;
+      gy += (hy - gy) * 0.14;
+      gk += (hk - gk) * 0.07;             // it comes on and lets go over about half a second
       draw();
     }
     // moving: only while it's on screen, the tab is showing, and nobody has asked for less motion. Otherwise one still frame.
@@ -221,6 +234,19 @@
       tx = (e.clientX / innerWidth) * 2 - 1;
       ty = 1 - (e.clientY / innerHeight) * 2;
     }, { passive: true });
+    // a mouse over the strip (a finger has nothing to hover with, so touch does nothing here)
+    const over = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = cover.getBoundingClientRect();
+      if (!r.height) return;
+      hx = (e.clientX - r.left - r.width / 2) / r.height;
+      hy = (r.top + r.height / 2 - e.clientY) / r.height;
+      if (gk < 0.01) { gx = hx; gy = hy; }      // arriving: start under the mouse, not where it last left
+      hk = 1;
+    };
+    cover.addEventListener('pointerenter', over, { passive: true });
+    cover.addEventListener('pointermove', over, { passive: true });
+    cover.addEventListener('pointerleave', () => { hk = 0; }, { passive: true });
     document.addEventListener('visibilitychange', run);
     listen(reduce, run);
     if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; run(); }).observe(cover);
