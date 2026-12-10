@@ -1,11 +1,15 @@
 /* dieter.sh
-   One page: the words, two lists, and a strip of slow colour across the top.
+   Every page of the site loads this: the home page (index.html) and the blog (deets/index.html).
+     - a page whose <html> says data-tone="grey" (the blog) gets the strip in greys.
+     - going from one page to the other, the words fade out, the next page's fade in, and the strip stays exactly
+       as it was: same height, same picture, and its colours turn where they stand (see "going between pages").
+     - the name's letters lean away from a mouse that comes near (see "the name").
      - the strip is one small WebGL shader: soft bands of blue, green and red over VrtlBio's near-black,
        with a little fine grain over it. The colours change where they stand: nothing slides across.
        It leans a little toward the pointer, and a mouse resting on it draws the colours in toward itself.
        Where WebGL isn't there (or JavaScript is off) a still gradient stands in for it.
-     - on a wide screen the page never scrolls: if the window is short the words shrink a touch.
-   The words live in index.html. The colours and sizes live in style.css. */
+     - on a wide screen the home page never scrolls: if the window is short the words shrink a touch.
+   The words live in the .html files. The colours and sizes live in style.css. */
 (() => {
   'use strict';
 
@@ -24,7 +28,7 @@
     ageEl.textContent = now.getFullYear() - 2005 - (now < bday ? 1 : 0);
   }
 
-  // no scrolling on a wide screen: if the page is taller than the window, the words shrink a touch until it fits.
+  // the home page only: no scrolling on a wide screen. If the page is taller than the window, the words shrink a touch until it fits.
   // They never go under SMALLEST: past that the page scrolls instead, because small words are worse than a scroll.
   const SMALLEST = 13.5;
   const home = $('#home');
@@ -38,10 +42,45 @@
       root.style.setProperty('--fs', fs + 'px');
     }
   }
-  addEventListener('resize', fit);
-  listen(stacked, fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  fit();
+
+  /* The strip is the same height on every page, so nothing jumps going from one to another. On the home page that
+     height is whatever its words leave over, so the home page writes it down (for this window size, on this
+     computer) and the other pages use it. A page opened before the home page ever was gets the height in style.css. */
+  function sameStrip() {
+    const el = $('#cover');
+    if (!el) return;
+    const key = innerWidth + 'x' + innerHeight;
+    let seen = {};
+    try { seen = JSON.parse(localStorage.getItem('strip-heights') || '{}') || {}; } catch (_) { /* no storage */ }
+    if (home) {
+      if (stacked.matches) return;
+      const h = Math.round(el.getBoundingClientRect().height * 100) / 100;
+      if (seen[key] === h) return;
+      const keys = Object.keys(seen);
+      if (keys.length > 20) delete seen[keys[0]];
+      seen[key] = h;
+      try { localStorage.setItem('strip-heights', JSON.stringify(seen)); } catch (_) { /* no storage */ }
+    } else if (!stacked.matches && seen[key] > 0) root.style.setProperty('--strip', seen[key] + 'px');
+    else root.style.removeProperty('--strip');
+  }
+  const layout = () => { fit(); sameStrip(); };
+  addEventListener('resize', layout);
+  listen(stacked, layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  layout();
+
+  // the note the last page left about its strip, if this page was reached from it a moment ago (see "going between pages")
+  const takeNote = () => {
+    try {
+      const n = JSON.parse(sessionStorage.getItem('strip') || 'null');
+      sessionStorage.removeItem('strip');
+      const ago = n ? Date.now() - n.at : -1;
+      return ago >= 0 && ago < 3000 && !reduce.matches ? n : null;
+    } catch (_) { return null; }
+  };
+  const note = takeNote();
+  if (note) root.classList.add('arrived');      // (style.css fades this page's words in)
+  let resume = () => {};                        // colour() fills this in: carry the strip on from a note
 
   /* ------------------------------ the strip of colour ------------------------------ */
 
@@ -76,6 +115,7 @@
     uniform float uT;       // seconds
     uniform vec2 uM;        // the pointer, -1..1 across the window, eased
     uniform vec3 uC;        // a mouse over the strip: where (in strip heights from its middle, y up) and how much it counts (0..1), both eased
+    uniform float uK;       // which colours: 0 is the colours, 1 is the greys (a page with data-tone="grey"), and it eases from one to the other
 
     #define PACE 1.0          // how fast the colours change: 1.5 is half as fast again, 0.5 is half as fast, 0.0 is a still picture
     #define GRAIN 0.8         // how much grain: 0.0 is none, 2.0 is heavy
@@ -127,13 +167,14 @@
 
       float s = p.y - across * 0.95 + (w1 - 0.5) * 1.15 + (w2 - 0.5) * 0.44 + (w3 - 0.5) * 0.13 + uM.y * 0.05;
 
+      // each band: its colour, then the grey it turns on a grey page
       vec3 c = vec3(0.0);
-      c += vec3(0.85, 0.07, 0.03) * band(s, -0.66, 0.15);       // red, lowest
-      c += vec3(0.02, 0.30, 0.13) * band(s, -0.30, 0.11);       // deep green
-      c += vec3(0.11, 0.66, 0.33) * band(s, -0.12, 0.095);      // VrtlBio's green (#5fd49a)
-      c += vec3(0.10, 0.50, 0.90) * band(s, 0.06, 0.075);       // sky blue
-      c += vec3(0.06, 0.11, 0.80) * band(s, 0.24, 0.13);        // blue
-      c += vec3(0.34, 0.29, 0.92) * band(s, 0.48, 0.17);        // lavender, highest
+      c += mix(vec3(0.85, 0.07, 0.03), vec3(0.50, 0.52, 0.51), uK) * band(s, -0.66, 0.15);       // red, lowest
+      c += mix(vec3(0.02, 0.30, 0.13), vec3(0.06, 0.065, 0.065), uK) * band(s, -0.30, 0.11);     // deep green
+      c += mix(vec3(0.11, 0.66, 0.33), vec3(0.20, 0.21, 0.205), uK) * band(s, -0.12, 0.095);     // VrtlBio's green (#5fd49a)
+      c += mix(vec3(0.10, 0.50, 0.90), vec3(0.42, 0.44, 0.43), uK) * band(s, 0.06, 0.075);       // sky blue
+      c += mix(vec3(0.06, 0.11, 0.80), vec3(0.10, 0.105, 0.105), uK) * band(s, 0.24, 0.13);      // blue
+      c += mix(vec3(0.34, 0.29, 0.92), vec3(0.30, 0.31, 0.31), uK) * band(s, 0.48, 0.17);        // lavender, highest
 
       float body = smoothstep(0.2, 0.66, soft(vec2(p.x * 0.4, p.y * 0.75) + 11.0, 0.18 * t + 0.3));     // where the light is: patches that swell and fade
       c *= (0.16 + 1.3 * body) * (0.6 + 0.8 * w2);
@@ -154,6 +195,8 @@
     }`;
 
   const cover = $('#cover'), canvas = $('#gl');
+  const TONE = root.dataset.tone === 'grey' ? 1 : 0;      // this page's colours: 0 the colours, 1 the greys
+  const nums = (a, n) => Array.isArray(a) && a.length === n && a.every((v) => typeof v === 'number' && isFinite(v));
 
   function colour() {
     if (!cover || !canvas || !canvas.getContext) return false;
@@ -185,7 +228,7 @@
       const a = gl.getAttribLocation(prog, 'a');
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      uni = { res: gl.getUniformLocation(prog, 'uRes'), px: gl.getUniformLocation(prog, 'uPx'), t: gl.getUniformLocation(prog, 'uT'), m: gl.getUniformLocation(prog, 'uM'), c: gl.getUniformLocation(prog, 'uC') };
+      uni = { res: gl.getUniformLocation(prog, 'uRes'), px: gl.getUniformLocation(prog, 'uPx'), t: gl.getUniformLocation(prog, 'uT'), m: gl.getUniformLocation(prog, 'uM'), c: gl.getUniformLocation(prog, 'uC'), k: gl.getUniformLocation(prog, 'uK') };
       return true;
     }
     if (!build()) return false;
@@ -194,10 +237,31 @@
     let clock = 0, last = 0, raf = 0, lost = false, seen = true, shown = false;
     let mx = 0, my = 0, tx = 0, ty = 0;   // the pointer: where the picture leans now, and where it's heading
     let gx = 0, gy = 0, gk = 0, hx = 0, hy = 0, hk = 0;      // a mouse over the strip: where it gathers the colours and how strongly (g), and where that's heading (h)
+    let kk = TONE;                        // which colours it's showing now (it heads for TONE)
+
+    function size() {
+      const px = Math.min(devicePixelRatio || 1, 2);
+      return [px, Math.max(1, Math.round(cover.clientWidth * px)), Math.max(1, Math.round(cover.clientHeight * px))];
+    }
+    /* Going to another page of the site, this one leaves a note of exactly where its strip had got to. The next page,
+       if its strip is the same size, starts from that note: the same picture, in the same colours, which then turn
+       to its own. So the strip never blinks or jumps between pages. (The note is kept in this tab only.) */
+    addEventListener('pagehide', () => {
+      try { sessionStorage.setItem('strip', JSON.stringify({ at: Date.now(), w: canvas.width, h: canvas.height, clock, k: kk, m: [mx, my, tx, ty], g: [gx, gy, gk, hx, hy, hk] })); } catch (_) { /* no storage */ }
+    });
+    function arrive(n) {
+      if (!n || !nums([n.clock, n.k], 2) || !nums(n.m, 4) || !nums(n.g, 6)) return false;
+      const [, w, h] = size();
+      if (n.w !== w || n.h !== h) return false;      // a different size would be a different picture: start afresh instead
+      clock = n.clock;
+      kk = Math.min(1, Math.max(0, n.k));
+      [mx, my, tx, ty] = n.m;
+      [gx, gy, gk, hx, hy, hk] = n.g;
+      return true;
+    }
 
     function draw() {
-      const px = Math.min(devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(cover.clientWidth * px)), h = Math.max(1, Math.round(cover.clientHeight * px));
+      const [px, w, h] = size();
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       gl.viewport(0, 0, w, h);
       gl.uniform2f(uni.res, w, h);
@@ -205,6 +269,7 @@
       gl.uniform1f(uni.t, START + clock);
       gl.uniform2f(uni.m, mx, my);
       gl.uniform3f(uni.c, gx, gy, gk);
+      gl.uniform1f(uni.k, kk);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!shown) { shown = true; root.classList.add('gl-on'); }
     }
@@ -218,6 +283,8 @@
       gx += (hx - gx) * 0.14;
       gy += (hy - gy) * 0.14;
       gk += (hk - gk) * 0.07;             // it comes on and lets go over about half a second
+      kk += (TONE - kk) * 0.045;          // arriving from the other page, the colours take a couple of seconds to turn (0.1 is quicker, 0.02 slower)
+      if (Math.abs(TONE - kk) < 0.002) kk = TONE;
       draw();
     }
     // moving: only while it's on screen, the tab is showing, and nobody has asked for less motion. Otherwise one still frame.
@@ -255,9 +322,120 @@
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); raf = 0; });
     canvas.addEventListener('webglcontextrestored', () => { lost = !build(); run(); });
 
+    if (arrive(note)) { canvas.style.transition = 'none'; draw(); }      // (already there: no fading up from black)
+    resume = (n) => { if (arrive(n) && !lost) draw(); run(); };
     run();
     return true;
   }
 
   if (!colour()) root.classList.add('no-gl');
+
+  /* ------------------------------ the name ------------------------------ */
+
+  /* Each letter of the name sits on a little spring. A mouse that comes near pushes the letters away from itself,
+     and they settle back when it leaves. (Touch screens: nothing, and nothing if less motion was asked for.)
+     NEAR is how close the mouse has to be and PUSH how hard it shoves, both for a name 48px tall: bigger and smaller
+     names scale to match. PUSH 0.21 moves a letter a pixel or two at most; 2.1 is ten times that. STIFF pulls a letter home, DAMP is how quickly it stops wobbling (lower stops sooner). */
+  const NEAR = 82, PUSH = 0.21, STIFF = 0.14, DAMP = 0.72;
+  const letters = [];
+  let mouse = null, nameRaf = 0, nameLast = 0, nameAcc = 0;
+
+  for (const h of document.querySelectorAll('#cover h1')) {
+    const text = h.textContent.trim();
+    h.setAttribute('aria-label', text);   // read out as the whole name, not letter by letter
+    h.textContent = '';
+    text.split(/\s+/).forEach((word, i) => {
+      if (i) h.appendChild(document.createTextNode(' '));
+      const w = document.createElement('span');
+      w.className = 'word';
+      w.setAttribute('aria-hidden', 'true');
+      for (const ch of word) {
+        const el = document.createElement('span');
+        el.className = 'ch';
+        el.textContent = ch;
+        w.appendChild(el);
+        letters.push({ el, h, x: 0, y: 0, vx: 0, vy: 0, cx: 0, cy: 0, size: 48 });
+      }
+      h.appendChild(w);
+    });
+  }
+
+  // where each letter rests, in the window (taken when the mouse arrives, so it's right after a resize or a scroll)
+  function rest() {
+    const sizes = new Map();
+    for (const l of letters) {
+      if (!sizes.has(l.h)) sizes.set(l.h, parseFloat(getComputedStyle(l.h).fontSize) || 48);
+      const r = l.el.getBoundingClientRect();
+      l.cx = r.left + r.width / 2 - l.x;
+      l.cy = r.top + r.height / 2 - l.y;
+      l.size = sizes.get(l.h);
+    }
+  }
+  function step() {
+    let moving = false;
+    for (const l of letters) {
+      let fx = -l.x * STIFF, fy = -l.y * STIFF;
+      if (mouse) {
+        const k = l.size / 48, dx = mouse.x - (l.cx + l.x), dy = mouse.y - (l.cy + l.y), d = Math.hypot(dx, dy);
+        if (d > 0 && d < NEAR * k) {
+          const f = (1 - d / (NEAR * k)) * PUSH * k;
+          fx -= (dx / d) * f;
+          fy -= (dy / d) * f;
+        }
+      }
+      l.vx = (l.vx + fx) * DAMP;
+      l.vy = (l.vy + fy) * DAMP;
+      l.x += l.vx;
+      l.y += l.vy;
+      if (Math.abs(l.x) + Math.abs(l.y) + Math.abs(l.vx) + Math.abs(l.vy) > 0.02) moving = true;
+      else l.x = l.y = l.vx = l.vy = 0;
+    }
+    return moving;
+  }
+  function sway(now) {
+    nameAcc += Math.min(50, now - nameLast);
+    nameLast = now;
+    let moving = true;
+    while (nameAcc >= 16.6) { moving = step(); nameAcc -= 16.6; }      // sixty steps a second, whatever the screen runs at
+    for (const l of letters) l.el.style.transform = l.x || l.y ? `translate(${l.x.toFixed(2)}px, ${l.y.toFixed(2)}px)` : '';
+    nameRaf = mouse || moving ? requestAnimationFrame(sway) : 0;
+  }
+  if (cover && letters.length) {
+    const near = (e) => {
+      if (e.pointerType !== 'mouse' || reduce.matches) return;
+      if (!mouse) rest();
+      mouse = { x: e.clientX, y: e.clientY };
+      if (!nameRaf) { nameLast = performance.now(); nameAcc = 0; nameRaf = requestAnimationFrame(sway); }
+    };
+    cover.addEventListener('pointerenter', near, { passive: true });
+    cover.addEventListener('pointermove', near, { passive: true });
+    cover.addEventListener('pointerleave', () => { mouse = null; }, { passive: true });
+    addEventListener('resize', () => { if (mouse) rest(); });
+  }
+
+  /* ------------------------------ going between pages ------------------------------ */
+
+  /* A click on a link to another page of the site: this page's words fade out first (style.css, "leaving"), then the
+     browser goes. The next page starts its strip from this one's note and fades its own words in ("arrived").
+     Nothing overlaps: the strip holds still and one set of words makes way for the other. */
+  const LEAVE = 170;                      // how long the words take to fade out, in milliseconds (keep in step with style.css)
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target || a.hasAttribute('download') || a.origin !== location.origin || a.pathname === location.pathname || reduce.matches) return;
+    e.preventDefault();
+    root.classList.add('leaving');
+    setTimeout(() => { location.href = a.href; }, LEAVE);
+    setTimeout(() => root.classList.remove('leaving'), 4000);      // (if the next page never came, the words come back)
+  });
+  // Back or Forward to a page the browser kept whole: bring its words back, and carry the strip on the same way
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    const n = takeNote();
+    root.classList.remove('leaving', 'arrived');
+    if (!n) return;
+    void root.offsetWidth;                // (so the fade-in runs again)
+    root.classList.add('arrived');
+    resume(n);
+  });
 })();

@@ -19,12 +19,17 @@
 
   <main id="home">
 
-    <!-- the strip across the top: slow colour (main.js draws it) with your name on it -->
+    <!-- the strip across the top: slow colour (main.js draws it) with your name on it, and in its top left corner
+         the site's pages. To add a page, add a link to the "tabs" here and in each other page (deets/index.html). -->
     <header id="cover">
       <canvas id="gl" aria-hidden="true"></canvas>
+      <nav class="tabs" aria-label="Pages">
+        <a href="./" aria-current="page">home</a>
+        <a href="deets/">blog</a>
+      </nav>
       <div class="title">
         <h1>Dieter Schoening</h1>
-        <p class="meta"><span id="age">21</span> · Greenville, South Carolina</p>
+        <p class="meta"><span id="age">21</span> · GVL, SC</p>
       </div>
     </header>
 
@@ -37,13 +42,13 @@
       <section class="bio">
         <p>I grew up on pirated Adobe software and Minecraft mods, learning Photoshop at 9 and discovering Blender, making thumbnails for YouTubers with millions of subscribers. That led to starting my first company at 14 an anime clothing brand called <a href="https://www.instagram.com/minimaruclothing/" target="_blank" rel="noopener noreferrer">Minimaru</a>, scaling past 30,000 orders in its first year and a half through organic short form marketing.</p>
 
-        <p>By 16 I got interested in coding, creating a new project every Sunday with my best friend at <a class="hue orange" href="https://www.serenidad.app/" target="_blank" rel="noopener noreferrer">Serenidad</a>. After high school I moved up to Vermont to lead socials at <a class="hue purple" href="https://hackclub.com/" target="_blank" rel="noopener noreferrer">Hack Club</a>, growing it to 100K through short form and <a class="quiet" href="https://www.youtube.com/playlist?list=PLVE3GcyEVmmU" target="_blank" rel="noopener noreferrer">documentaries</a>. Burnt out on marketing, I left to create anime storyboard tooling in <a class="quiet" href="https://x.com/dieterzsh/status/1839971213613117928" target="_blank" rel="noopener noreferrer">rural Japan</a>. Then I moved to San Francisco to explore new fields, leaving software behind for biology and joining <a class="hue blue" href="https://www.engram.co/" target="_blank" rel="noopener noreferrer">Engram Biosciences</a> as first hire, running lab ops and neuron differentiation protocols.</p>
+        <p>By 16 I got interested in coding, creating a new project every Sunday with my best friend at <a class="hue orange" href="https://www.serenidad.app/" target="_blank" rel="noopener noreferrer">Serenidad</a>. After high school I moved up to Vermont to lead socials at <a class="hue purple" href="https://hackclub.com/" target="_blank" rel="noopener noreferrer">Hack Club</a>, growing it to 100K through short form and <a class="quiet" href="https://www.youtube.com/playlist?list=PLVE3GcyEVmmU" target="_blank" rel="noopener noreferrer">documentaries</a>. Burnt out on marketing, I left to create anime storyboard tooling in rural Japan. Then I moved to San Francisco to explore new fields, leaving software behind for biology and joining <a class="hue blue" href="https://www.engram.co/" target="_blank" rel="noopener noreferrer">Engram Biosciences</a> as first hire, running lab ops and neuron differentiation protocols.</p>
 
-        <p>Late 2026 I started <a class="hue green" href="https://www.vrtl.bio/" target="_blank" rel="noopener noreferrer">VrtlBio</a>, running new experiments on human cells as blind tests for models, then open sourcing everything. If you're interested in cell models, longevity, BCI, or even space colonization, feel free to say hello.</p>
+        <p>Late 2026 I started <a class="hue green" href="https://www.vrtl.bio/" target="_blank" rel="noopener noreferrer">VrtlBio</a>, running new experiments on human cells as blind tests for models, then open sourcing everything. If you're interested in cell models, longevity, BCI, or even space colonization, feel free to say hello and follow me on <a class="curius" href="https://curius.app/dieter-schoening" target="_blank" rel="noopener noreferrer">Curius</a>.</p>
       </section>
 
-      <!-- two lists, both always showing. A row is the title, as a link.
-           Add or remove <li> rows freely. -->
+      <!-- two lists, both always showing. A row is the title, as a link. Add or remove <li> rows freely.
+           Under them, one line that goes to the blog (its page is deets/index.html). -->
       <div class="lists">
 
         <section class="list">
@@ -54,7 +59,6 @@
             <li><a href="https://distill.pub/2017/research-debt/" target="_blank" rel="noopener noreferrer">Research Debt</a></li>
             <li><a href="https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf" target="_blank" rel="noopener noreferrer">How to Read a Paper</a></li>
           </ul>
-          <p class="more"><a href="https://curius.app/dieter-schoening" target="_blank" rel="noopener noreferrer">follow my Curius ↗</a></p>
         </section>
 
         <!-- things you watch: the title links to its trailer on YouTube -->
@@ -68,9 +72,12 @@
           </ul>
         </section>
 
+        <p class="own">Check out some of my own essays on <a href="deets/">What's the Deets</a></p>
+
       </div>
 
     </div>
+
     <!-- ====================================================================== -->
 
   </main>
@@ -84,6 +91,6 @@
     <a class="mail" href="mailto:dieter@vrtl.bio">dieter@vrtl.bio</a>
   </nav>
 
-  <script src="main.js" defer></script>
+  <script src="main.js" defer blocking="render"></script>
 </body>
 </html>

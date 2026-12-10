@@ -1,7 +1,8 @@
 /* dieter.sh
-   One page. A strip of slow colour across the top with the name on it, and under it the words on the
+   The home page: a strip of slow colour across the top with the name on it, and under it the words on the
    left and two lists on the right (on a narrow screen: one under the other). The colours are VrtlBio's.
-   Nothing here changes what the page says: that's index.html. The strip is drawn by main.js. */
+   The blog ("What's the Deets?", deets/index.html) is a page of its own in the same frame, its strip in grey.
+   Nothing here changes what a page says: that's its .html file. The strip is drawn by main.js. */
 
 :root {
   /* from vrtl.bio */
@@ -33,6 +34,12 @@
     radial-gradient(60% 130% at 62% 70%, rgba(95, 212, 154, 0.78), transparent 60%),
     radial-gradient(55% 140% at 34% 20%, rgba(52, 120, 235, 0.8), transparent 62%),
     radial-gradient(60% 150% at 4% -10%, rgba(140, 128, 255, 0.7), transparent 62%);
+  /* the same for the blog: greys */
+  --still-grey:
+    radial-gradient(70% 120% at 96% 118%, rgba(214, 220, 217, 0.7), transparent 62%),
+    radial-gradient(60% 130% at 62% 70%, rgba(120, 128, 125, 0.6), transparent 60%),
+    radial-gradient(55% 140% at 34% 20%, rgba(176, 184, 181, 0.62), transparent 62%),
+    radial-gradient(60% 150% at 4% -10%, rgba(96, 104, 101, 0.6), transparent 62%);
 
   color-scheme: dark;
 }
@@ -58,7 +65,7 @@ a { color: inherit; }
 
 /* ------------------------------------------------------------------ the page */
 
-#home {
+main {
   display: flex;
   flex-direction: column;
   row-gap: clamp(20px, 3.6vh, 40px);
@@ -71,7 +78,7 @@ a { color: inherit; }
 
 #cover {
   position: relative;
-  display: flex;
+  display: flex;                        /* (the name sits bottom left) */
   align-items: flex-end;
   flex: 1 1 112px;                      /* the strip takes whatever height the words leave over: never under 112px, never over 60% of the window */
   min-height: 112px;
@@ -84,6 +91,7 @@ a { color: inherit; }
 .gl-on #gl { opacity: 1; }
 .no-gl #gl { display: none; }
 .no-gl #cover { background-image: var(--still); }
+.no-gl[data-tone="grey"] #cover { background-image: var(--still-grey); }
 #cover::after {                         /* a little darker where the name sits, so it reads over any colour */
   content: "";
   position: absolute;
@@ -95,12 +103,29 @@ a { color: inherit; }
 .title { position: relative; z-index: 1; padding: 0 clamp(16px, 2vw, 30px) clamp(13px, 1.7vw, 26px); }
 h1 { margin: 0; font-size: clamp(28px, 3.5vw, 54px); font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; }
 .meta { margin: 0.6em 0 0; font: 13px/1.5 var(--mono); color: rgba(238, 243, 241, 0.74); }
+/* the name's letters lean away from a mouse that comes near (main.js splits the name into letters and moves them) */
+h1 .word { display: inline-block; white-space: nowrap; }
+h1 .ch { display: inline-block; will-change: transform; }
+
+/* the site's pages, faint, in the strip's top left corner: in line with the name's left edge. The page you're on is the brighter one. */
+.tabs { position: absolute; z-index: 1; top: clamp(11px, 1.5vw, 22px); left: clamp(16px, 2vw, 30px); display: flex; gap: 1.5em; font: 13px/1.5 var(--mono); }
+.tabs a { color: rgba(238, 243, 241, 0.62); text-decoration: none; text-shadow: 0 0 10px rgba(11, 15, 14, 0.4); transition: color 0.15s ease; }
+.tabs a:hover, .tabs a[aria-current] { color: rgba(238, 243, 241, 0.95); }
+
+/* going from one page to the other (main.js sets "leaving" on the page being left and "arrived" on the one reached):
+   the words fade out, then the next page's fade in, the ones under the strip coming up a little as they do.
+   The strip itself doesn't change: main.js keeps it the same height and carries its picture across. */
+.title, #cover ~ * { transition: opacity 0.17s ease; }
+.leaving .title, .leaving #cover ~ * { opacity: 0; }
+.arrived .title { animation: arrive 0.5s ease backwards; }
+.arrived #cover ~ * { animation: arrive-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes arrive { from { opacity: 0; } }
+@keyframes arrive-up { from { opacity: 0; transform: translateY(10px); } }
 
 /* ------------------------------------------------------------------ the words */
 
 .cols {
   position: relative;
-  flex: none;
   display: grid;
   /* the paragraphs get a column of a set width (about 40 of their own letters' heights: narrow enough that they run
      nearly as deep as the lists do); the lists get the rest, and never less than their longest row (so a title and its
@@ -134,6 +159,9 @@ h1 { margin: 0; font-size: clamp(28px, 3.5vw, 54px); font-weight: 600; line-heig
 /* a link that sits back a little: greyer than the words round it */
 .bio a.quiet { color: #b9c1be; text-decoration-color: rgba(185, 193, 190, 0.38); }
 .bio a.quiet:hover { color: var(--ink); text-decoration-color: currentColor; }
+/* Curius: a soft grey mark behind the word, which turns light yellow under the mouse */
+.bio a.curius { padding: 0.1em 0.36em; border-radius: 4px; background: rgba(238, 243, 241, 0.13); text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
+.bio a.curius:hover { background: rgba(255, 226, 110, 0.3); color: #fff3bd; }
 
 /* ------------------------------------------------------------------ the two lists */
 
@@ -151,13 +179,32 @@ h1 { margin: 0; font-size: clamp(28px, 3.5vw, 54px); font-weight: 600; line-heig
 .rows a:hover { color: var(--bright); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3.5px; }
 .rows .val { font: 0.86em/1.5 var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.more { margin: 0.45em 0 0; font-size: 0.93em; }
-.more a { color: var(--dim); text-decoration: none; transition: color 0.15s ease; }
-.more a:hover { color: var(--ink); }
+/* under the lists, apart from them: a grey sentence with the blog's name as an ordinary underlined link */
+.own { margin: 1.6em 0 0; color: var(--dim); text-wrap: balance; }
+.own a {
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(238, 243, 241, 0.3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3.5px;
+  transition: text-decoration-color 0.15s ease;
+}
+.own a:hover { text-decoration-color: currentColor; }
+
+/* ------------------------------------------------------------------ the blog (deets/index.html) */
+
+/* the posts, from the top left, a row each */
+.posts { list-style: none; margin: 0; padding: 0; color: #b9c1be; }
+/* its strip is as tall as the home page's (main.js passes that height on as --strip; until it knows it, the height here),
+   and the page scrolls once the posts are long */
+@media (min-width: 1040px) {
+  #deets #cover { flex: none; height: var(--strip, clamp(180px, 38vh, 400px)); }
+}
 
 /* where the paragraphs have their full width they get a blank line between them and a little more room between
    their lines, which brings their last line about level with the last row of the lists (a narrower window wraps
-   them into more lines). The air between the words and the icons is #home's bottom padding, further up. */
+   them into more lines). The air between the words and the icons is main's bottom padding, further up. */
 @media (min-width: 1100px) {
   .bio { line-height: 1.69; }
   .bio p + p { margin-top: 1.45em; }
@@ -166,14 +213,16 @@ h1 { margin: 0; font-size: clamp(28px, 3.5vw, 54px); font-weight: 600; line-heig
 /* big windows: slightly bigger words. Short windows: less air (and main.js takes the words down a little, never under 13.5px) */
 @media (min-width: 1600px) and (min-height: 940px) { :root { --fs: 16.5px; } }
 @media (min-width: 1040px) and (max-height: 760px) {
-  #home { row-gap: 18px; padding-top: 14px; padding-bottom: 76px; }
+  main { row-gap: 18px; padding-top: 14px; padding-bottom: 76px; }
   #cover { flex-basis: 96px; min-height: 96px; }
   .list + .list { margin-top: 1.15em; }
+  .own { margin-top: 1.15em; }
 }
 @media (min-width: 1040px) and (max-height: 660px) {      /* a very short window: the strip is a sliver, so a smaller name on it */
   h1 { font-size: 30px; }
   .title { padding-bottom: 11px; }
   .meta { margin-top: 0.4em; }
+  .tabs { top: 8px; }
 }
 
 /* ------------------------------------------------------------------ along the bottom: icons left, email right */
@@ -205,7 +254,7 @@ h1 { margin: 0; font-size: clamp(28px, 3.5vw, 54px); font-weight: 600; line-heig
 
   /* the page scrolls here, so the bottom bar is simply the last thing on it (and sits at the foot of the window if the page is short) */
   body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
-  #home {
+  main {
     display: block;
     flex: 1 0 auto;
     width: 100%;
@@ -221,6 +270,8 @@ h1 { margin: 0; font-size: clamp(28px, 3.5vw, 54px); font-weight: 600; line-heig
   /* the lists a size down from the paragraphs, so every title and its name stay on one line; rows tall enough for a thumb */
   .lists { max-width: none; font-size: 15px; }
   .rows li > a { padding: 0.34em 0; }
+
+  .tabs a { margin: -0.6em -0.5em; padding: 0.6em 0.5em; }      /* (more to tap) */
 
   #dock {
     position: static;
@@ -240,11 +291,12 @@ h1 { margin: 0; font-size: clamp(28px, 3.5vw, 54px); font-weight: 600; line-heig
   .bio { font-size: 17px; line-height: 1.58; }
   h1 { font-size: 30px; }
   .title { padding: 0 18px 16px; }
+  .tabs { top: 13px; left: 18px; }
   .list + .list { margin-top: 2em; }
   .list h2 { margin-bottom: 0.4em; padding-bottom: 0.6em; }
   .rows li > a { padding: 0.46em 0; }
-  .more { margin-top: 0.6em; }
-  .more a { display: inline-block; padding: 0.3em 0; }
+  .own { margin-top: 2em; }
+  .own a { display: inline-block; padding: 0.3em 0; }
 }
 
 /* the narrowest phones: a little less margin and the lists half a pixel smaller, so the longest title keeps to one line */
