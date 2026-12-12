@@ -1,7 +1,8 @@
 /* dieter.sh
    Every page of the site loads this: the home page (index.html) and the blog (deets/index.html).
-     - a page whose <html> says data-tone="grey" (the blog, a post, a resource) gets the strip in greys,
-       and data-tone="yellow" (the resources page) gets it in golds and yellows.
+     - a page whose <html> says data-tone="grey" (the blog, a post, the snippets) gets the strip in greys,
+       data-tone="yellow" (the resources page) in golds and yellows, and each resource folder its own colours
+       (lab, paper, stain, money, neon, pop: see PALETTES).
      - going from one page to the other, the words fade out, the next page's fade in, and the strip stays exactly
        as it was: same height, same picture, and its colours turn where they stand (see "going between pages").
      - the name's letters lean away from a mouse that comes near (see "the name").
@@ -116,8 +117,7 @@
     uniform float uT;       // seconds
     uniform vec2 uM;        // the pointer, -1..1 across the window, eased
     uniform vec3 uC;        // a mouse over the strip: where (in strip heights from its middle, y up) and how much it counts (0..1), both eased
-    uniform float uK;       // which colours: 0 is the colours, 1 is the greys (a page with data-tone="grey"), and it eases from one to the other
-    uniform float uY;       // and 1 here is the yellows (a page with data-tone="yellow"), eased the same way
+    uniform vec3 uP[6];     // the six bands' colours, lowest first (main.js eases them from one page's colours to the next)
 
     #define PACE 1.0          // how fast the colours change: 1.5 is half as fast again, 0.5 is half as fast, 0.0 is a still picture
     #define GRAIN 0.8         // how much grain: 0.0 is none, 2.0 is heavy
@@ -169,14 +169,14 @@
 
       float s = p.y - across * 0.95 + (w1 - 0.5) * 1.15 + (w2 - 0.5) * 0.44 + (w3 - 0.5) * 0.13 + uM.y * 0.05;
 
-      // each band: its colour, then the grey it turns on a grey page, then the yellow it turns on a yellow page
+      // each band, lowest first, in this page's colours
       vec3 c = vec3(0.0);
-      c += mix(mix(vec3(0.85, 0.07, 0.03), vec3(0.50, 0.52, 0.51), uK), vec3(0.92, 0.50, 0.04), uY) * band(s, -0.66, 0.15);       // red, lowest (amber)
-      c += mix(mix(vec3(0.02, 0.30, 0.13), vec3(0.06, 0.065, 0.065), uK), vec3(0.26, 0.17, 0.02), uY) * band(s, -0.30, 0.11);     // deep green (dark gold)
-      c += mix(mix(vec3(0.11, 0.66, 0.33), vec3(0.20, 0.21, 0.205), uK), vec3(0.80, 0.60, 0.06), uY) * band(s, -0.12, 0.095);     // VrtlBio's green, #5fd49a (mustard)
-      c += mix(mix(vec3(0.10, 0.50, 0.90), vec3(0.42, 0.44, 0.43), uK), vec3(1.00, 0.84, 0.22), uY) * band(s, 0.06, 0.075);       // sky blue (bright yellow)
-      c += mix(mix(vec3(0.06, 0.11, 0.80), vec3(0.10, 0.105, 0.105), uK), vec3(0.20, 0.13, 0.02), uY) * band(s, 0.24, 0.13);      // blue (deep brown-gold)
-      c += mix(mix(vec3(0.34, 0.29, 0.92), vec3(0.30, 0.31, 0.31), uK), vec3(0.88, 0.74, 0.38), uY) * band(s, 0.48, 0.17);        // lavender, highest (pale gold)
+      c += uP[0] * band(s, -0.66, 0.15);
+      c += uP[1] * band(s, -0.30, 0.11);
+      c += uP[2] * band(s, -0.12, 0.095);
+      c += uP[3] * band(s, 0.06, 0.075);
+      c += uP[4] * band(s, 0.24, 0.13);
+      c += uP[5] * band(s, 0.48, 0.17);
 
       float body = smoothstep(0.2, 0.66, soft(vec2(p.x * 0.4, p.y * 0.75) + 11.0, 0.18 * t + 0.3));     // where the light is: patches that swell and fade
       c *= (0.16 + 1.3 * body) * (0.6 + 0.8 * w2);
@@ -197,8 +197,20 @@
     }`;
 
   const cover = $('#cover'), canvas = $('#gl');
-  const TONE = root.dataset.tone === 'grey' ? 1 : 0;      // this page's colours: 0 the colours, 1 the greys
-  const YEL = root.dataset.tone === 'yellow' ? 1 : 0;     // and 1 the yellows
+  /* the strip's colours, one list for each data-tone: the six bands as red, green, blue (0 to 1), lowest band first.
+     The bands nearest the middle (the 3rd and 4th) show most; the 2nd and 5th are the dark ones between. */
+  const PALETTES = {
+    colour: [[0.85, 0.07, 0.03], [0.02, 0.30, 0.13], [0.11, 0.66, 0.33], [0.10, 0.50, 0.90], [0.06, 0.11, 0.80], [0.34, 0.29, 0.92]],      // home: red, deep green, VrtlBio's green, sky blue, blue, lavender
+    grey:   [[0.50, 0.52, 0.51], [0.06, 0.065, 0.065], [0.20, 0.21, 0.205], [0.42, 0.44, 0.43], [0.10, 0.105, 0.105], [0.30, 0.31, 0.31]],   // the blog, a post, the snippets
+    yellow: [[0.92, 0.50, 0.04], [0.26, 0.17, 0.02], [0.80, 0.60, 0.06], [1.00, 0.84, 0.22], [0.20, 0.13, 0.02], [0.88, 0.74, 0.38]],     // the resources page: amber to pale gold
+    lab:    [[0.10, 0.45, 0.52], [0.02, 0.10, 0.12], [0.25, 0.75, 0.74], [0.72, 0.90, 0.94], [0.04, 0.16, 0.24], [0.50, 0.68, 0.80]],     // lab gear: steel, teal and clean white, like a cleanroom
+    paper:  [[0.62, 0.38, 0.18], [0.10, 0.07, 0.04], [0.78, 0.66, 0.46], [0.90, 0.85, 0.72], [0.06, 0.08, 0.20], [0.40, 0.42, 0.55]],     // papers: sepia, old paper and ink blue
+    stain:  [[0.55, 0.10, 0.45], [0.12, 0.02, 0.10], [0.88, 0.38, 0.62], [0.96, 0.72, 0.82], [0.18, 0.05, 0.32], [0.48, 0.28, 0.78]],     // biology: the pinks and purples of a stained tissue slide
+    money:  [[0.80, 0.60, 0.14], [0.02, 0.14, 0.07], [0.14, 0.52, 0.30], [0.62, 0.80, 0.50], [0.03, 0.20, 0.11], [0.90, 0.80, 0.46]],     // grants: dollar green and gold
+    neon:   [[0.50, 0.08, 0.90], [0.04, 0.02, 0.14], [0.08, 0.72, 0.92], [0.80, 0.42, 1.00], [0.08, 0.05, 0.36], [0.30, 0.92, 0.86]],     // AI for biology: violet and electric cyan, like a GPU at night
+    pop:    [[1.00, 0.28, 0.42], [0.14, 0.02, 0.10], [1.00, 0.58, 0.10], [0.20, 0.82, 0.78], [0.32, 0.05, 0.42], [1.00, 0.55, 0.75]],     // design and media: hot pink, orange and teal
+  };
+  const TARGET = (PALETTES[root.dataset.tone] || PALETTES.colour).flat();      // this page's colours, the 18 numbers in a row
   const nums = (a, n) => Array.isArray(a) && a.length === n && a.every((v) => typeof v === 'number' && isFinite(v));
 
   function colour() {
@@ -231,7 +243,7 @@
       const a = gl.getAttribLocation(prog, 'a');
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      uni = { res: gl.getUniformLocation(prog, 'uRes'), px: gl.getUniformLocation(prog, 'uPx'), t: gl.getUniformLocation(prog, 'uT'), m: gl.getUniformLocation(prog, 'uM'), c: gl.getUniformLocation(prog, 'uC'), k: gl.getUniformLocation(prog, 'uK'), y: gl.getUniformLocation(prog, 'uY') };
+      uni = { res: gl.getUniformLocation(prog, 'uRes'), px: gl.getUniformLocation(prog, 'uPx'), t: gl.getUniformLocation(prog, 'uT'), m: gl.getUniformLocation(prog, 'uM'), c: gl.getUniformLocation(prog, 'uC'), p: gl.getUniformLocation(prog, 'uP') };
       return true;
     }
     if (!build()) return false;
@@ -240,7 +252,7 @@
     let clock = 0, last = 0, raf = 0, lost = false, seen = true, shown = false;
     let mx = 0, my = 0, tx = 0, ty = 0;   // the pointer: where the picture leans now, and where it's heading
     let gx = 0, gy = 0, gk = 0, hx = 0, hy = 0, hk = 0;      // a mouse over the strip: where it gathers the colours and how strongly (g), and where that's heading (h)
-    let kk = TONE, yy = YEL;              // which colours it's showing now (it heads for TONE and YEL)
+    let pal = TARGET.slice();             // the colours it's showing now (it heads for TARGET)
 
     function size() {
       const px = Math.min(devicePixelRatio || 1, 2);
@@ -250,15 +262,14 @@
        if its strip is the same size, starts from that note: the same picture, in the same colours, which then turn
        to its own. So the strip never blinks or jumps between pages. (The note is kept in this tab only.) */
     addEventListener('pagehide', () => {
-      try { sessionStorage.setItem('strip', JSON.stringify({ at: Date.now(), w: canvas.width, h: canvas.height, clock, k: kk, y: yy, m: [mx, my, tx, ty], g: [gx, gy, gk, hx, hy, hk] })); } catch (_) { /* no storage */ }
+      try { sessionStorage.setItem('strip', JSON.stringify({ at: Date.now(), w: canvas.width, h: canvas.height, clock, p: pal, m: [mx, my, tx, ty], g: [gx, gy, gk, hx, hy, hk] })); } catch (_) { /* no storage */ }
     });
     function arrive(n) {
-      if (!n || !nums([n.clock, n.k], 2) || !nums(n.m, 4) || !nums(n.g, 6)) return false;
+      if (!n || !nums([n.clock], 1) || !nums(n.m, 4) || !nums(n.g, 6)) return false;
       const [, w, h] = size();
       if (n.w !== w || n.h !== h) return false;      // a different size would be a different picture: start afresh instead
       clock = n.clock;
-      kk = Math.min(1, Math.max(0, n.k));
-      yy = typeof n.y === 'number' && isFinite(n.y) ? Math.min(1, Math.max(0, n.y)) : 0;
+      if (nums(n.p, 18)) pal = n.p.map((v) => Math.min(1, Math.max(0, v)));      // the colours the last page had got to
       [mx, my, tx, ty] = n.m;
       [gx, gy, gk, hx, hy, hk] = n.g;
       return true;
@@ -273,8 +284,7 @@
       gl.uniform1f(uni.t, START + clock);
       gl.uniform2f(uni.m, mx, my);
       gl.uniform3f(uni.c, gx, gy, gk);
-      gl.uniform1f(uni.k, kk);
-      gl.uniform1f(uni.y, yy);
+      gl.uniform3fv(uni.p, pal);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!shown) { shown = true; root.classList.add('gl-on'); }
     }
@@ -288,10 +298,10 @@
       gx += (hx - gx) * 0.14;
       gy += (hy - gy) * 0.14;
       gk += (hk - gk) * 0.07;             // it comes on and lets go over about half a second
-      kk += (TONE - kk) * 0.045;          // arriving from the other page, the colours take a couple of seconds to turn (0.1 is quicker, 0.02 slower)
-      if (Math.abs(TONE - kk) < 0.002) kk = TONE;
-      yy += (YEL - yy) * 0.045;
-      if (Math.abs(YEL - yy) < 0.002) yy = YEL;
+      for (let i = 0; i < 18; i++) {      // arriving from another page, the colours take a couple of seconds to turn (0.1 is quicker, 0.02 slower)
+        pal[i] += (TARGET[i] - pal[i]) * 0.045;
+        if (Math.abs(TARGET[i] - pal[i]) < 0.002) pal[i] = TARGET[i];
+      }
       draw();
     }
     // moving: only while it's on screen, the tab is showing, and nobody has asked for less motion. Otherwise one still frame.

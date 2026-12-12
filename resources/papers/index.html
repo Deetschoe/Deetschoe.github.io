@@ -2,7 +2,7 @@
 <!-- A resource, listed on the resources page: dieter.sh/resources/papers/ — where to search, read and share research.
      Same frame as the prompt snippets (style.css and main.js, two folders up), its strip in grey.
      Each link is one <li>: its name (the link) and a few words about it. A group starts with an <h2>. -->
-<html lang="en" data-tone="grey">
+<html lang="en" data-tone="paper">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../favicon/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../style.css?v=9">
+  <link rel="stylesheet" href="../../style.css?v=12">
   <noscript><style>#gl { display: none !important; } #cover { background-image: var(--still-grey) !important; }</style></noscript>
 </head>
 <body>
@@ -25,41 +25,36 @@
 
     <header id="cover">
       <canvas id="gl" aria-hidden="true"></canvas>
-      <nav class="tabs" aria-label="Pages">
-        <a href="../../">home</a>
-        <a href="../../deets/">blog</a>
-        <a href="../" aria-current="page">resources</a>
-      </nav>
       <div class="title">
+        <nav class="tabs" aria-label="Pages">
+          <a href="../../">home</a>
+          <a href="../../deets/">blog</a>
+          <a href="../" aria-current="page">resources</a>
+        </nav>
         <h1>Finding Papers</h1>
         <p class="meta">a resource · free to take</p>
       </div>
     </header>
 
     <section class="tool">
-      <p class="lede">The sites I use to find and read research.</p>
+      <p class="lede">The sites I use to find and read research. <span class="updated">last updated Dec 12, 2026</span></p>
 
       <h2 class="group-h">Search</h2>
       <ul class="rows links">
-        <li><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar</a><span class="val">the default</span></li>
-        <li><a href="https://europepmc.org/" target="_blank" rel="noopener noreferrer">Europe PMC</a><span class="val">life science papers, lots free</span></li>
-        <li><a href="https://www.connectedpapers.com/" target="_blank" rel="noopener noreferrer">Connected Papers</a><span class="val">a map of related papers</span></li>
-        <li><a href="https://patents.google.com/" target="_blank" rel="noopener noreferrer">Google Patents</a><span class="val">search every patent</span></li>
-        <li><a href="https://hn.algolia.com/" target="_blank" rel="noopener noreferrer">Hacker News Search</a><span class="val">what people said about it</span></li>
+        <li><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar</a><span class="val">search papers and citations</span></li>
+        <li><a href="https://europepmc.org/" target="_blank" rel="noopener noreferrer">Europe PMC</a><span class="val">life science papers, many free to read</span></li>
+        <li><a href="https://www.connectedpapers.com/" target="_blank" rel="noopener noreferrer">Connected Papers</a><span class="val">a graph of papers related to one</span></li>
+        <li><a href="https://patents.google.com/" target="_blank" rel="noopener noreferrer">Google Patents</a><span class="val">search patents</span></li>
+        <li><a href="https://hn.algolia.com/" target="_blank" rel="noopener noreferrer">Hacker News Search</a><span class="val">search HN for discussion of a paper</span></li>
       </ul>
 
       <h2 class="group-h">Preprints and open science</h2>
       <ul class="rows links">
         <li><a href="https://www.biorxiv.org/" target="_blank" rel="noopener noreferrer">bioRxiv</a><span class="val">biology preprints</span></li>
         <li><a href="https://arxiv.org/" target="_blank" rel="noopener noreferrer">arXiv</a><span class="val">physics, math, CS and AI preprints</span></li>
-        <li><a href="https://openreview.net/" target="_blank" rel="noopener noreferrer">OpenReview</a><span class="val">ML papers with their reviews</span></li>
+        <li><a href="https://openreview.net/" target="_blank" rel="noopener noreferrer">OpenReview</a><span class="val">ML papers with their peer reviews</span></li>
         <li><a href="https://zenodo.org/" target="_blank" rel="noopener noreferrer">Zenodo</a><span class="val">open data and code, with DOIs</span></li>
-        <li><a href="https://osf.io/" target="_blank" rel="noopener noreferrer">OSF</a><span class="val">share projects, data and preprints</span></li>
-      </ul>
-
-      <h2 class="group-h">Learning to read them</h2>
-      <ul class="rows links">
-        <li><a href="https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf" target="_blank" rel="noopener noreferrer">How to Read a Paper</a><span class="val">the three-pass method</span></li>
+        <li><a href="https://osf.io/" target="_blank" rel="noopener noreferrer">OSF</a><span class="val">preregistrations, data and preprints</span></li>
         <li><a href="https://chem.libretexts.org/" target="_blank" rel="noopener noreferrer">Chemistry LibreTexts</a><span class="val">free chemistry textbooks</span></li>
       </ul>
 
@@ -199,6 +194,6 @@
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   })();
   </script>
-  <script src="../../main.js?v=9" defer blocking="render"></script>
+  <script src="../../main.js?v=12" defer blocking="render"></script>
 </body>
 </html>

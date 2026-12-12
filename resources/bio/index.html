@@ -2,21 +2,21 @@
 <!-- A resource, listed on the resources page: dieter.sh/resources/bio/ — protocols, tools and people for anyone starting out.
      Same frame as the prompt snippets (style.css and main.js, two folders up), its strip in grey.
      Each link is one <li>: its name (the link) and a few words about it. A group starts with an <h2>. -->
-<html lang="en" data-tone="grey">
+<html lang="en" data-tone="stain">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Getting into Bio · Dieter Schoening</title>
+  <title>Biology · Dieter Schoening</title>
   <meta name="description" content="What I&#x27;d send someone getting into biology from outside it, like I did.">
   <meta name="theme-color" content="#0b0f0e">
-  <meta property="og:title" content="Getting into Bio">
+  <meta property="og:title" content="Biology">
   <meta property="og:description" content="What I&#x27;d send someone getting into biology from outside it, like I did.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dieter.sh/resources/bio/">
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../favicon/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../style.css?v=9">
+  <link rel="stylesheet" href="../../style.css?v=12">
   <noscript><style>#gl { display: none !important; } #cover { background-image: var(--still-grey) !important; }</style></noscript>
 </head>
 <body>
@@ -25,60 +25,61 @@
 
     <header id="cover">
       <canvas id="gl" aria-hidden="true"></canvas>
-      <nav class="tabs" aria-label="Pages">
-        <a href="../../">home</a>
-        <a href="../../deets/">blog</a>
-        <a href="../" aria-current="page">resources</a>
-      </nav>
       <div class="title">
-        <h1>Getting into Bio</h1>
+        <nav class="tabs" aria-label="Pages">
+          <a href="../../">home</a>
+          <a href="../../deets/">blog</a>
+          <a href="../" aria-current="page">resources</a>
+        </nav>
+        <h1>Biology</h1>
         <p class="meta">a resource · free to take</p>
       </div>
     </header>
 
     <section class="tool">
-      <p class="lede">What I&#x27;d send someone getting into biology from outside it, like I did.</p>
+      <p class="lede">What I&#x27;d send someone getting into biology from outside it, like I did. <span class="updated">last updated Dec 12, 2026</span></p>
 
       <h2 class="group-h">Learn</h2>
       <ul class="rows links">
-        <li><a href="https://undsci.berkeley.edu/" target="_blank" rel="noopener noreferrer">Understanding Science</a><span class="val">how science actually works</span></li>
-        <li><a href="https://www.stemcell.com/technical-resources.html" target="_blank" rel="noopener noreferrer">STEMCELL technical resources</a><span class="val">cell culture guides and webinars</span></li>
-        <li><a href="https://sciencemap.eto.tech/?mode=map" target="_blank" rel="noopener noreferrer">Map of Science</a><span class="val">every field, as a map</span></li>
-        <li><a href="https://app.topology.vc/scientific-ai-map" target="_blank" rel="noopener noreferrer">Scientific Discovery AI Map</a><span class="val">who&#x27;s building AI for science</span></li>
+        <li><a href="https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/" target="_blank" rel="noopener noreferrer">MIT Introductory Biology</a><span class="val">MIT 7.016, full lectures free</span></li>
+        <li><a href="https://undsci.berkeley.edu/" target="_blank" rel="noopener noreferrer">Understanding Science</a><span class="val">how science works, from Berkeley</span></li>
+        <li><a href="https://www.stemcell.com/technical-resources.html" target="_blank" rel="noopener noreferrer">STEMCELL technical resources</a><span class="val">cell culture guides and protocols</span></li>
+        <li><a href="https://sciencemap.eto.tech/?mode=map" target="_blank" rel="noopener noreferrer">Map of Science</a><span class="val">research fields as a map</span></li>
+        <li><a href="https://app.topology.vc/scientific-ai-map" target="_blank" rel="noopener noreferrer">Scientific Discovery AI Map</a><span class="val">companies doing AI for science</span></li>
       </ul>
 
       <h2 class="group-h">Protocols</h2>
       <ul class="rows links">
         <li><a href="https://openwetware.org/wiki/Protocols" target="_blank" rel="noopener noreferrer">OpenWetWare</a><span class="val">open lab protocols</span></li>
-        <li><a href="https://www.protocols.io/view/generation-and-assembly-of-human-brain-region-spec-4r3l25jkjl1y/v1" target="_blank" rel="noopener noreferrer">Brain region-specific organoids</a><span class="val">a protocol on protocols.io</span></li>
+        <li><a href="https://www.protocols.io/view/generation-and-assembly-of-human-brain-region-spec-4r3l25jkjl1y/v1" target="_blank" rel="noopener noreferrer">Brain region-specific organoids</a><span class="val">organoid protocol on protocols.io</span></li>
         <li><a href="https://www.nature.com/articles/s41467-024-46770-2" target="_blank" rel="noopener noreferrer">Benchtop mesoSPIM</a><span class="val">an open source light-sheet microscope</span></li>
       </ul>
 
       <h2 class="group-h">Neuro and BCI</h2>
       <ul class="rows links">
-        <li><a href="https://open-ephys.org/" target="_blank" rel="noopener noreferrer">Open Ephys</a><span class="val">open source neurophysiology</span></li>
-        <li><a href="https://openbci.com/forum/" target="_blank" rel="noopener noreferrer">OpenBCI Forum</a><span class="val">DIY brain-computer interfaces</span></li>
-        <li><a href="https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2024.1376042/full" target="_blank" rel="noopener noreferrer">Open source MEAs, explained</a><span class="val">neurons on chips</span></li>
+        <li><a href="https://open-ephys.org/" target="_blank" rel="noopener noreferrer">Open Ephys</a><span class="val">open source ephys hardware and software</span></li>
+        <li><a href="https://openbci.com/forum/" target="_blank" rel="noopener noreferrer">OpenBCI Forum</a><span class="val">DIY EEG and BCI</span></li>
+        <li><a href="https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2024.1376042/full" target="_blank" rel="noopener noreferrer">Open source MEAs, explained</a><span class="val">recording neurons on chips</span></li>
         <li><a href="https://brain-map.org/our-research/gene-expression/transcriptional-landscape-of-the-brain" target="_blank" rel="noopener noreferrer">Allen Brain Map</a><span class="val">gene expression across the brain</span></li>
-        <li><a href="https://neurotorium.org/tool/brain-atlas/" target="_blank" rel="noopener noreferrer">Neurotorium 3D Brain Atlas</a><span class="val">a brain you can spin</span></li>
-        <li><a href="https://neuromodec.org/" target="_blank" rel="noopener noreferrer">Neuromodec</a><span class="val">everything on neuromodulation</span></li>
+        <li><a href="https://neurotorium.org/tool/brain-atlas/" target="_blank" rel="noopener noreferrer">Neurotorium 3D Brain Atlas</a><span class="val">3D brain atlas</span></li>
+        <li><a href="https://neuromodec.org/" target="_blank" rel="noopener noreferrer">Neuromodec</a><span class="val">neuromodulation devices and research</span></li>
       </ul>
 
       <h2 class="group-h">Good reads</h2>
       <ul class="rows links">
-        <li><a href="https://escholarship.org/uc/item/0g88h0sz" target="_blank" rel="noopener noreferrer">How to Train Your Organoid</a><span class="val">teaching organoids</span></li>
-        <li><a href="https://communities.springernature.com/posts/connecting-brain-organoids-to-build-dynamic-neural-networks" target="_blank" rel="noopener noreferrer">Connecting brain organoids</a><span class="val">Ikeuchi lab</span></li>
-        <li><a href="https://www.owlposting.com/p/heuristics-for-lab-robotics-and-where" target="_blank" rel="noopener noreferrer">Heuristics for lab robotics</a><span class="val">where automation is going</span></li>
-        <li><a href="https://leashbio.substack.com/p/automating-the-drug-discovery-lab-66b" target="_blank" rel="noopener noreferrer">Automating the drug discovery lab</a><span class="val">Leash Bio</span></li>
-        <li><a href="https://synbio25.com/" target="_blank" rel="noopener noreferrer">Synbio25</a><span class="val">a man thinks about building biology</span></li>
+        <li><a href="https://escholarship.org/uc/item/0g88h0sz" target="_blank" rel="noopener noreferrer">How to Train Your Organoid</a><span class="val">training organoids, UC paper</span></li>
+        <li><a href="https://communities.springernature.com/posts/connecting-brain-organoids-to-build-dynamic-neural-networks" target="_blank" rel="noopener noreferrer">Connecting brain organoids</a><span class="val">Ikeuchi lab's connected organoids</span></li>
+        <li><a href="https://www.owlposting.com/p/heuristics-for-lab-robotics-and-where" target="_blank" rel="noopener noreferrer">Heuristics for lab robotics</a><span class="val">where lab robots work and don't</span></li>
+        <li><a href="https://leashbio.substack.com/p/automating-the-drug-discovery-lab-66b" target="_blank" rel="noopener noreferrer">Automating the drug discovery lab</a><span class="val">Leash Bio on lab automation</span></li>
+        <li><a href="https://synbio25.com/" target="_blank" rel="noopener noreferrer">Synbio25</a><span class="val">a book on building biology</span></li>
       </ul>
 
       <h2 class="group-h">People</h2>
       <ul class="rows links">
-        <li><a href="https://www.bitsinbio.org/" target="_blank" rel="noopener noreferrer">Bits in Bio</a><span class="val">people building software for bio</span></li>
-        <li><a href="https://www.decodingbio.com/" target="_blank" rel="noopener noreferrer">Decoding Bio</a><span class="val">biotech newsletter and community</span></li>
-        <li><a href="https://agingbiotech.info/" target="_blank" rel="noopener noreferrer">Aging Biotech Info</a><span class="val">every longevity company</span></li>
-        <li><a href="https://www.isscr.org/" target="_blank" rel="noopener noreferrer">ISSCR</a><span class="val">the stem cell society</span></li>
+        <li><a href="https://www.bitsinbio.org/" target="_blank" rel="noopener noreferrer">Bits in Bio</a><span class="val">community for people in software and bio</span></li>
+        <li><a href="https://www.decodingbio.com/" target="_blank" rel="noopener noreferrer">Decoding Bio</a><span class="val">biotech newsletter</span></li>
+        <li><a href="https://agingbiotech.info/" target="_blank" rel="noopener noreferrer">Aging Biotech Info</a><span class="val">list of longevity companies</span></li>
+        <li><a href="https://www.isscr.org/" target="_blank" rel="noopener noreferrer">ISSCR</a><span class="val">stem cell society and conference</span></li>
       </ul>
 
       <p class="back"><a href="../">← all resources</a></p>
@@ -217,6 +218,6 @@
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   })();
   </script>
-  <script src="../../main.js?v=9" defer blocking="render"></script>
+  <script src="../../main.js?v=12" defer blocking="render"></script>
 </body>
 </html>

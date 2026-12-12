@@ -18,7 +18,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../favicon/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../style.css?v=9">
+  <link rel="stylesheet" href="../../style.css?v=12">
   <noscript><style>#gl { display: none !important; } #cover { background-image: var(--still-grey) !important; }</style></noscript>
 </head>
 <body>
@@ -27,12 +27,12 @@
 
     <header id="cover">
       <canvas id="gl" aria-hidden="true"></canvas>
-      <nav class="tabs" aria-label="Pages">
-        <a href="../../">home</a>
-        <a href="../../deets/">blog</a>
-        <a href="../" aria-current="page">resources</a>
-      </nav>
       <div class="title">
+        <nav class="tabs" aria-label="Pages">
+          <a href="../../">home</a>
+          <a href="../../deets/">blog</a>
+          <a href="../" aria-current="page">resources</a>
+        </nav>
         <h1>Prompt Snippets</h1>
         <p class="meta">a resource · free to take</p>
       </div>
@@ -40,7 +40,7 @@
 
     <section class="tool">
 
-      <p class="lede">I've used these all year for prompting. Copy or download any one, or <a id="get" href="#" download="dieter-snippets.json">download all of them</a> and bring them into Raycast with Import&nbsp;Snippets.</p>
+      <p class="lede">I've used these all year for prompting. Copy or download any one, or <a id="get" href="#" download="dieter-snippets.json">download all of them</a> and bring them into Raycast with Import&nbsp;Snippets. <span class="updated">last updated Dec 12, 2026</span></p>
 
       <div class="bar">
         <input class="find" id="find" type="search" placeholder="filter" aria-label="Filter the snippets" autocomplete="off" spellcheck="false">
@@ -187,6 +187,6 @@
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   })();
   </script>
-  <script src="../../main.js?v=9" defer blocking="render"></script>
+  <script src="../../main.js?v=12" defer blocking="render"></script>
 </body>
 </html>

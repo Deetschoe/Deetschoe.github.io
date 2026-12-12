@@ -2,7 +2,7 @@
 <!-- A resource, listed on the resources page: dieter.sh/resources/ai-bio/ — benchmarks, virtual cell models and reads.
      Same frame as the prompt snippets (style.css and main.js, two folders up), its strip in grey.
      Each link is one <li>: its name (the link) and a few words about it. A group starts with an <h2>. -->
-<html lang="en" data-tone="grey">
+<html lang="en" data-tone="neon">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../favicon/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../style.css?v=9">
+  <link rel="stylesheet" href="../../style.css?v=12">
   <noscript><style>#gl { display: none !important; } #cover { background-image: var(--still-grey) !important; }</style></noscript>
 </head>
 <body>
@@ -25,44 +25,44 @@
 
     <header id="cover">
       <canvas id="gl" aria-hidden="true"></canvas>
-      <nav class="tabs" aria-label="Pages">
-        <a href="../../">home</a>
-        <a href="../../deets/">blog</a>
-        <a href="../" aria-current="page">resources</a>
-      </nav>
       <div class="title">
+        <nav class="tabs" aria-label="Pages">
+          <a href="../../">home</a>
+          <a href="../../deets/">blog</a>
+          <a href="../" aria-current="page">resources</a>
+        </nav>
         <h1>AI for Biology</h1>
         <p class="meta">a resource · free to take</p>
       </div>
     </header>
 
     <section class="tool">
-      <p class="lede">What I read and use to follow AI for biology, the field VrtlBio is in.</p>
+      <p class="lede">What I read and use to follow AI for biology, the field VrtlBio is in. <span class="updated">last updated Dec 12, 2026</span></p>
 
       <h2 class="group-h">Benchmarks</h2>
       <ul class="rows links">
-        <li><a href="https://benchmarks.bio/" target="_blank" rel="noopener noreferrer">benchmarks.bio</a><span class="val">AI agents on real-world bio tasks</span></li>
-        <li><a href="https://advances.edisonscientific.com/research/bixbench3-benchmarking-study-scale-computational-biology" target="_blank" rel="noopener noreferrer">BixBench3</a><span class="val">study-scale computational biology</span></li>
-        <li><a href="https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench" target="_blank" rel="noopener noreferrer">BioMysteryBench</a><span class="val">Claude on bioinformatics</span></li>
-        <li><a href="https://openai.com/index/introducing-genebench-pro/" target="_blank" rel="noopener noreferrer">GeneBench-Pro</a><span class="val">OpenAI&#x27;s genomics benchmark</span></li>
+        <li><a href="https://benchmarks.bio/" target="_blank" rel="noopener noreferrer">benchmarks.bio</a><span class="val">agent benchmarks on real bio data</span></li>
+        <li><a href="https://advances.edisonscientific.com/research/bixbench3-benchmarking-study-scale-computational-biology" target="_blank" rel="noopener noreferrer">BixBench3</a><span class="val">Edison's computational biology benchmark</span></li>
+        <li><a href="https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench" target="_blank" rel="noopener noreferrer">BioMysteryBench</a><span class="val">Anthropic's bioinformatics eval</span></li>
+        <li><a href="https://openai.com/index/introducing-genebench-pro/" target="_blank" rel="noopener noreferrer">GeneBench-Pro</a><span class="val">OpenAI's genomics benchmark</span></li>
         <li><a href="https://www.terminal-bench-science.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench Science</a><span class="val">agents doing science in a terminal</span></li>
         <li><a href="https://pavlovslist.com/" target="_blank" rel="noopener noreferrer">Pavlov&#x27;s List</a><span class="val">RL environment and data startups</span></li>
-        <li><a href="https://epoch.ai/trends" target="_blank" rel="noopener noreferrer">Epoch AI trends</a><span class="val">how fast AI is moving, in numbers</span></li>
+        <li><a href="https://epoch.ai/trends" target="_blank" rel="noopener noreferrer">Epoch AI trends</a><span class="val">compute, data and model trends</span></li>
       </ul>
 
       <h2 class="group-h">Virtual cell models</h2>
       <ul class="rows links">
-        <li><a href="https://pypi.org/project/arc-state/" target="_blank" rel="noopener noreferrer">State</a><span class="val">Arc Institute&#x27;s virtual cell model</span></li>
-        <li><a href="https://arcinstitute.org/tools/pie" target="_blank" rel="noopener noreferrer">PIE</a><span class="val">Perturbation is Everything, from Arc</span></li>
+        <li><a href="https://pypi.org/project/arc-state/" target="_blank" rel="noopener noreferrer">State</a><span class="val">Arc Institute's virtual cell model</span></li>
+        <li><a href="https://arcinstitute.org/tools/pie" target="_blank" rel="noopener noreferrer">PIE</a><span class="val">Arc's perturbation tool</span></li>
         <li><a href="https://pypi.org/project/helical/" target="_blank" rel="noopener noreferrer">Helical</a><span class="val">bio foundation models in one package</span></li>
-        <li><a href="https://toolome.bio/tools/zo-1/" target="_blank" rel="noopener noreferrer">Zo-1</a><span class="val">single-cell foundation models</span></li>
+        <li><a href="https://toolome.bio/tools/zo-1/" target="_blank" rel="noopener noreferrer">Zo-1</a><span class="val">single-cell foundation model</span></li>
       </ul>
 
       <h2 class="group-h">Understanding AI</h2>
       <ul class="rows links">
-        <li><a href="https://colah.github.io/" target="_blank" rel="noopener noreferrer">colah&#x27;s blog</a><span class="val">neural networks, explained</span></li>
+        <li><a href="https://colah.github.io/" target="_blank" rel="noopener noreferrer">colah&#x27;s blog</a><span class="val">neural networks explained with pictures</span></li>
         <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a><span class="val">the transformer paper</span></li>
-        <li><a href="https://ai-2027.com/" target="_blank" rel="noopener noreferrer">AI 2027</a><span class="val">one guess at the next few years</span></li>
+        <li><a href="https://ai-2027.com/" target="_blank" rel="noopener noreferrer">AI 2027</a><span class="val">a scenario for the next few years</span></li>
         <li><a href="https://www.makingsoftware.com/chapters/how-is-data-stored" target="_blank" rel="noopener noreferrer">How is data stored?</a><span class="val">from Making Software</span></li>
       </ul>
 
@@ -202,6 +202,6 @@
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   })();
   </script>
-  <script src="../../main.js?v=9" defer blocking="render"></script>
+  <script src="../../main.js?v=12" defer blocking="render"></script>
 </body>
 </html>

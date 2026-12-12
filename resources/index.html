@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
-  <link rel="stylesheet" href="../style.css?v=9">
+  <link rel="stylesheet" href="../style.css?v=12">
   <noscript><style>#gl { display: none !important; } #cover { background-image: var(--still-yellow) !important; }</style></noscript>
 </head>
 <body>
@@ -26,12 +26,12 @@
     <!-- the strip across the top, in yellow, with the page's name on it and the site's pages in its corner -->
     <header id="cover">
       <canvas id="gl" aria-hidden="true"></canvas>
-      <nav class="tabs" aria-label="Pages">
-        <a href="../">home</a>
-        <a href="../deets/">blog</a>
-        <a href="./" aria-current="page">resources</a>
-      </nav>
       <div class="title">
+        <nav class="tabs" aria-label="Pages">
+          <a href="../">home</a>
+          <a href="../deets/">blog</a>
+          <a href="./" aria-current="page">resources</a>
+        </nav>
         <h1>Resources</h1>
         <p class="meta">Things I use, free to take.</p>
       </div>
@@ -39,13 +39,13 @@
 
     <!-- ===================== the resources: one <li> row each ===================== -->
     <ul class="posts rows">
-      <li><a href="snippets/">Prompt Snippets</a><span class="desc">The prompts I use every day, free to copy</span><span class="val">Dec 12, 2026</span></li>
-      <li><a href="lab-gear/">Lab Gear</a><span class="desc">Used lab equipment and supplies, for way less than new</span><span class="val">Dec 12, 2026</span></li>
-      <li><a href="papers/">Finding Papers</a><span class="desc">Where to search, read and share research</span><span class="val">Dec 12, 2026</span></li>
-      <li><a href="bio/">Getting into Bio</a><span class="desc">Protocols, tools and people for anyone starting out</span><span class="val">Dec 12, 2026</span></li>
-      <li><a href="funding/">Grants and Fellowships</a><span class="desc">Money for young builders and scientists</span><span class="val">Dec 12, 2026</span></li>
-      <li><a href="ai-bio/">AI for Biology</a><span class="desc">Benchmarks, virtual cell models and reads</span><span class="val">Dec 12, 2026</span></li>
-      <li><a href="design/">Design and Media</a><span class="desc">References, assets and sounds for making things</span><span class="val">Dec 12, 2026</span></li>
+      <li><a href="lab-gear/">Lab Gear</a><span class="desc">Used lab equipment and supplies, for way less than new</span></li>
+      <li><a href="papers/">Finding Papers</a><span class="desc">Where to search, read and share research</span></li>
+      <li><a href="bio/">Biology</a><span class="desc">Protocols, tools and people for anyone starting out</span></li>
+      <li><a href="funding/">Grants and Fellowships</a><span class="desc">Money for young builders and scientists</span></li>
+      <li><a href="ai-bio/">AI for Biology</a><span class="desc">Benchmarks, virtual cell models and reads</span></li>
+      <li><a href="design/">Design and Media</a><span class="desc">References, assets and sounds for making things</span></li>
+      <li><a href="snippets/">Prompt Snippets</a><span class="desc">The prompts I use every day, free to copy</span></li>
     </ul>
     <!-- ============================================================================ -->
 
@@ -60,6 +60,6 @@
     <a class="mail" href="mailto:dieter@vrtl.bio">dieter@vrtl.bio</a>
   </nav>
 
-  <script src="../main.js?v=9" defer blocking="render"></script>
+  <script src="../main.js?v=12" defer blocking="render"></script>
 </body>
 </html>

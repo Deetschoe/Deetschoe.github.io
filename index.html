@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=12">
   <noscript><style>#gl { display: none !important; } #cover { background-image: var(--still) !important; }</style></noscript>
 </head>
 <body>
@@ -23,12 +23,12 @@
          the site's pages. To add a page, add a link to the "tabs" here and in each other page (deets/index.html). -->
     <header id="cover">
       <canvas id="gl" aria-hidden="true"></canvas>
-      <nav class="tabs" aria-label="Pages">
-        <a href="./" aria-current="page">home</a>
-        <a href="deets/">blog</a>
-        <a href="resources/">resources</a>
-      </nav>
       <div class="title">
+        <nav class="tabs" aria-label="Pages">
+          <a href="./" aria-current="page">home</a>
+          <a href="deets/">blog</a>
+          <a href="resources/">resources</a>
+        </nav>
         <h1>Dieter Schoening</h1>
         <p class="meta"><span id="age">21</span> · SF / GVL, SC</p>
       </div>
@@ -46,13 +46,13 @@
         <!-- what I've done, newest first: the name on the left (a link), the proof beside it -->
         <h2 class="cv-h">prev:</h2>
         <ul class="rows cv">
-          <li><a class="hue blue" href="https://www.engram.co/" target="_blank" rel="noopener noreferrer">Engram Biosciences</a><span class="val">first hire, built a BSL-2 lab in under 2 weeks</span></li>
+          <li><a class="hue blue" href="https://www.engram.co/" target="_blank" rel="noopener noreferrer">Engram Biosciences</a><span class="val">brain organoids, first hire, BSL-2 lab in under 2 weeks</span></li>
           <li><a class="hue purple" href="https://hackclub.com/" target="_blank" rel="noopener noreferrer">Hack Club</a><span class="val">led socials to ~100k followers in a year</span></li>
           <li><a class="hue orange" href="https://www.minimaru.shop" target="_blank" rel="noopener noreferrer">Minimaru</a><span class="val">first company at 14, 36k+ organic orders</span></li>
         </ul>
 
         <!-- the story, from the start to now -->
-        <p>I started my design journey at 9 on pirated Adobe software and Minecraft mods, making thumbnails for YouTubers with millions of subscribers. At 14 that turned into my own clothing brand, which did 20,000 orders in its first year. By 16 I was coding every Sunday with my best friend at <a class="quiet" href="https://www.serenidad.app/" target="_blank" rel="noopener noreferrer">Serenidad</a>, then made short form and <a class="quiet" href="https://www.youtube.com/playlist?list=PLVE3GcyEVmmU" target="_blank" rel="noopener noreferrer">documentaries</a> for Hack Club. After a few amazing months building anime storyboard tooling in <a class="quiet" href="https://x.com/dieterzsh/status/1839971213613117928" target="_blank" rel="noopener noreferrer">rural Japan</a>, I relocated to San Francisco and switched to biology, growing <a class="quiet" href="deets/neurons-in-a-garage/">living neurons that drove a robot arm</a>. If you're into cell models, longevity, BCI, or space colonization, say hello or find me on <a class="mark curius" href="https://curius.app/dieter-schoening" target="_blank" rel="noopener noreferrer">Curius</a> and <a class="mark spotify" href="https://open.spotify.com/artist/4gyV1kGuMgfgAcpVZmM8On" target="_blank" rel="noopener noreferrer">Spotify</a>.</p>
+        <p>I started my design journey at 9 on pirated Adobe software and Minecraft mods, making thumbnails for YouTubers with millions of subscribers. At 14 that turned into my own clothing brand, which did 20,000 orders in its first year. By 16 I was coding every Sunday with my best friend at <a class="quiet" href="https://www.serenidad.app/" target="_blank" rel="noopener noreferrer">Serenidad</a>, then made short form and <a class="quiet" href="https://www.youtube.com/playlist?list=PLVE3GcyEVmmU" target="_blank" rel="noopener noreferrer">documentaries</a> for Hack Club. After a few amazing months building anime storyboard tooling in <a class="quiet" href="https://x.com/dieterzsh/status/1839971213613117928" target="_blank" rel="noopener noreferrer">rural Japan</a>, I relocated to San Francisco and switched to biology, where I grew 2D neuron cultures that drove a <a class="quiet" href="deets/neurons-in-a-garage/">robot arm</a>. If you're into cell models, longevity, BCI, or space colonization, say hello or find me on <a class="mark curius" href="https://curius.app/dieter-schoening" target="_blank" rel="noopener noreferrer">Curius</a> and <a class="mark spotify" href="https://open.spotify.com/artist/4gyV1kGuMgfgAcpVZmM8On" target="_blank" rel="noopener noreferrer">Spotify</a>.</p>
       </section>
 
       <!-- two lists, both always showing (animations, then essays). A row is the title, as a link. Add or remove <li> rows freely.
@@ -100,6 +100,6 @@
     <a class="mail" href="mailto:dieter@vrtl.bio">dieter@vrtl.bio</a>
   </nav>
 
-  <script src="main.js?v=9" defer blocking="render"></script>
+  <script src="main.js?v=12" defer blocking="render"></script>
 </body>
 </html>
