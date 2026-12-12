@@ -206,8 +206,14 @@ h1 .ch { display: inline-block; will-change: transform; }
 /* ------------------------------------------------------------------ the blog (deets/index.html) */
 
 /* the posts, from the top left, a row each: the title, and its date in grey on the right */
-.posts { list-style: none; margin: 0; padding: 0; max-width: 36em; color: #b9c1be; }
+.posts { list-style: none; margin: 0; padding: 0; max-width: 46em; color: #b9c1be; }
 .posts li > a { color: var(--ink); }
+/* a few words on what it is, on the right before the date */
+.posts .desc { color: var(--dim); font-size: 0.92em; text-align: right; }
+@media (max-width: 640px) {      /* a phone: the words go on their own line under the title */
+  .posts li { flex-wrap: wrap; row-gap: 0; }
+  .posts .desc { order: 3; flex-basis: 100%; text-align: left; padding-bottom: 0.5em; }
+}
 /* its strip is as tall as the home page's (main.js passes that height on as --strip; until it knows it, the height here),
    and the page scrolls once the posts are long. A post's page (deets/NAME/index.html) is the same. */
 @media (min-width: 1040px) {
