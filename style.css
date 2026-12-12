@@ -271,6 +271,10 @@ h1 .ch { display: inline-block; will-change: transform; }
 .tool .links li > a { padding: 0; color: var(--ink); }
 .tool .links .val { font: inherit; font-size: 0.92em; color: var(--dim); white-space: normal; }
 @media (max-width: 640px) { .tool .links li { grid-template-columns: 1fr; } }      /* a phone: the words go under the name */
+/* a resource folder's share bar, under its first line: copy link · copy for an agent · open in Claude */
+.tool .share { display: flex; flex-wrap: wrap; gap: 0.3em 1.6em; margin: -0.8em 0 1.4em; font: 13px/1.5 var(--mono); }
+.tool .share button, .tool .share a { color: var(--dim); text-decoration: none; transition: color 0.15s ease; }
+.tool .share button:hover, .tool .share a:hover, .tool .share .done { color: var(--ink); }
 .tool .back { margin: 2.4em 0 0; font: 13px/1.5 var(--mono); }
 .tool .back a { color: var(--dim); text-decoration: none; }
 .tool .back a:hover { color: var(--ink); }

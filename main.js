@@ -198,17 +198,18 @@
 
   const cover = $('#cover'), canvas = $('#gl');
   /* the strip's colours, one list for each data-tone: the six bands as red, green, blue (0 to 1), lowest band first.
-     The bands nearest the middle (the 3rd and 4th) show most; the 2nd and 5th are the dark ones between. */
+     The bands nearest the middle (the 3rd and 4th) show most; the 2nd and 5th are the dark ones between.
+     The resource folders all follow one recipe (the same brightness and strength in each band, only two hues change), so they read as a set. */
   const PALETTES = {
     colour: [[0.85, 0.07, 0.03], [0.02, 0.30, 0.13], [0.11, 0.66, 0.33], [0.10, 0.50, 0.90], [0.06, 0.11, 0.80], [0.34, 0.29, 0.92]],      // home: red, deep green, VrtlBio's green, sky blue, blue, lavender
     grey:   [[0.50, 0.52, 0.51], [0.06, 0.065, 0.065], [0.20, 0.21, 0.205], [0.42, 0.44, 0.43], [0.10, 0.105, 0.105], [0.30, 0.31, 0.31]],   // the blog, a post, the snippets
     yellow: [[0.92, 0.50, 0.04], [0.26, 0.17, 0.02], [0.80, 0.60, 0.06], [1.00, 0.84, 0.22], [0.20, 0.13, 0.02], [0.88, 0.74, 0.38]],     // the resources page: amber to pale gold
-    lab:    [[0.10, 0.45, 0.52], [0.02, 0.10, 0.12], [0.25, 0.75, 0.74], [0.72, 0.90, 0.94], [0.04, 0.16, 0.24], [0.50, 0.68, 0.80]],     // lab gear: steel, teal and clean white, like a cleanroom
-    paper:  [[0.62, 0.38, 0.18], [0.10, 0.07, 0.04], [0.78, 0.66, 0.46], [0.90, 0.85, 0.72], [0.06, 0.08, 0.20], [0.40, 0.42, 0.55]],     // papers: sepia, old paper and ink blue
-    stain:  [[0.55, 0.10, 0.45], [0.12, 0.02, 0.10], [0.88, 0.38, 0.62], [0.96, 0.72, 0.82], [0.18, 0.05, 0.32], [0.48, 0.28, 0.78]],     // biology: the pinks and purples of a stained tissue slide
-    money:  [[0.80, 0.60, 0.14], [0.02, 0.14, 0.07], [0.14, 0.52, 0.30], [0.62, 0.80, 0.50], [0.03, 0.20, 0.11], [0.90, 0.80, 0.46]],     // grants: dollar green and gold
-    neon:   [[0.50, 0.08, 0.90], [0.04, 0.02, 0.14], [0.08, 0.72, 0.92], [0.80, 0.42, 1.00], [0.08, 0.05, 0.36], [0.30, 0.92, 0.86]],     // AI for biology: violet and electric cyan, like a GPU at night
-    pop:    [[1.00, 0.28, 0.42], [0.14, 0.02, 0.10], [1.00, 0.58, 0.10], [0.20, 0.82, 0.78], [0.32, 0.05, 0.42], [1.00, 0.55, 0.75]],     // design and media: hot pink, orange and teal
+    lab:    [[0.17, 0.42, 0.71], [0.04, 0.14, 0.16], [0.21, 0.61, 0.67], [0.55, 0.78, 0.81], [0.05, 0.12, 0.19], [0.45, 0.59, 0.75]],      // lab gear: teal and steel blue
+    paper:  [[0.71, 0.39, 0.17], [0.16, 0.11, 0.04], [0.67, 0.49, 0.21], [0.81, 0.71, 0.55], [0.19, 0.11, 0.05], [0.75, 0.57, 0.45]],      // papers: sepia and old paper
+    stain:  [[0.55, 0.17, 0.71], [0.16, 0.04, 0.11], [0.67, 0.21, 0.50], [0.81, 0.55, 0.72], [0.15, 0.05, 0.19], [0.66, 0.45, 0.75]],      // biology: the pink and purple of a stained slide
+    money:  [[0.71, 0.57, 0.17], [0.04, 0.16, 0.10], [0.21, 0.67, 0.42], [0.55, 0.81, 0.67], [0.19, 0.15, 0.05], [0.75, 0.67, 0.45]],      // grants: green and gold
+    neon:   [[0.17, 0.60, 0.71], [0.09, 0.04, 0.16], [0.38, 0.21, 0.67], [0.64, 0.55, 0.81], [0.05, 0.16, 0.19], [0.45, 0.69, 0.75]],      // AI for biology: violet and cyan
+    pop:    [[0.71, 0.17, 0.28], [0.16, 0.07, 0.04], [0.67, 0.32, 0.21], [0.81, 0.61, 0.55], [0.19, 0.05, 0.08], [0.75, 0.45, 0.51]],      // design and media: terracotta and rose
   };
   const TARGET = (PALETTES[root.dataset.tone] || PALETTES.colour).flat();      // this page's colours, the 18 numbers in a row
   const nums = (a, n) => Array.isArray(a) && a.length === n && a.every((v) => typeof v === 'number' && isFinite(v));
@@ -480,4 +481,46 @@
     root.classList.add('arrived');
     resume(n);
   });
+
+  /* a resource folder of links: a small bar under its first line to share it.
+     "copy link" copies the page's address. "copy for an agent" copies every link on the page, grouped, with a few
+     words about each and a note asking the agent to use them for your project (it ends on "My project: " for you to fill in).
+     "open in Claude" starts a new Claude chat with that same text. */
+  const shelf = $('.tool .links') && $('.tool .lede');
+  if (shelf) {
+    const copy = async (text) => {
+      try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+      const t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(t); t.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+      t.remove(); return ok;
+    };
+    const page = location.origin + location.pathname;
+    const title = ($('h1') || {}).textContent || document.title;
+    function forAgent() {
+      const lines = [`Here are some resources from ${title} on Dieter Schoening's site (${page}). ${shelf.textContent.replace(/last updated.*$/i, '').trim()}`, ''];
+      for (const el of document.querySelectorAll('.tool .group-h, .tool .links li')) {
+        if (el.matches('.group-h')) { lines.push('', `${el.textContent.trim()}:`); continue; }
+        const a = el.querySelector('a'), d = (el.querySelector('.val') || {}).textContent || '';
+        lines.push(`- ${a.textContent.trim()}: ${a.href}${d.trim() ? ` (${d.trim()})` : ''}`);
+      }
+      lines.push('', 'Use these for my project. When one of them fits what I am doing, point me to it and say why, and open the site to check before you rely on it, since sites change. If none of them fit, say so.', '', 'My project: ');
+      return lines.join('\n').replace(/\n{3,}/g, '\n\n');
+    }
+    const bar = document.createElement('p');
+    bar.className = 'share';
+    bar.innerHTML = '<button type="button" data-do="link">copy link</button><button type="button" data-do="agent">copy for an agent</button><a href="#" data-do="claude" target="_blank" rel="noopener noreferrer">open in Claude</a>';
+    shelf.after(bar);
+    bar.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-do]');
+      if (!b) return;
+      if (b.dataset.do === 'claude') { b.href = 'https://claude.ai/new?q=' + encodeURIComponent(forAgent()); return; }      // (the link opens on its own)
+      const ok = await copy(b.dataset.do === 'link' ? page : forAgent());
+      const was = b.dataset.was || (b.dataset.was = b.textContent);
+      b.textContent = ok ? 'copied' : 'couldn\'t copy';
+      b.classList.add('done');
+      clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = was; b.classList.remove('done'); }, 1600);
+    });
+  }
 })();
