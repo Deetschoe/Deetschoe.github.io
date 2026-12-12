@@ -87,9 +87,9 @@ main {
   position: relative;
   display: flex;                        /* (the name sits bottom left) */
   align-items: flex-end;
-  flex: 1 1 112px;                      /* the strip takes whatever height the words leave over: never under 112px, never over 60% of the window */
+  flex: 1 1 112px;                      /* the strip takes whatever height the words leave over: never under 112px, never over 30% of the window or 320px */
   min-height: 112px;
-  max-height: 60vh;
+  max-height: min(30vh, 320px);
   overflow: hidden;
   border-radius: 3px;
   background: #0f1513;
@@ -100,9 +100,6 @@ main {
 .no-gl #cover { background-image: var(--still); }
 .no-gl[data-tone="grey"] #cover { background-image: var(--still-grey); }
 .no-gl[data-tone="yellow"] #cover { background-image: var(--still-yellow); }
-/* the yellows are bright, so the tabs get a little shade behind them there to stay readable */
-[data-tone="yellow"] .tabs a { color: rgba(250, 250, 248, 0.92); text-shadow: 0 0 3px rgba(11, 15, 14, 0.7), 0 0 12px rgba(11, 15, 14, 0.65); }
-[data-tone="yellow"] .tabs a:not([aria-current]) { color: rgba(250, 250, 248, 0.78); }
 #cover::after {                         /* a little darker where the name sits, so it reads over any colour */
   content: "";
   position: absolute;
@@ -120,8 +117,8 @@ h1 .ch { display: inline-block; will-change: transform; }
 
 /* the site's pages, faint, in the strip's top left corner: in line with the name's left edge. The page you're on is the brighter one. */
 .tabs { position: absolute; z-index: 1; top: clamp(11px, 1.5vw, 22px); right: clamp(16px, 2vw, 30px); display: flex; gap: 1.5em; font: 13px/1.5 var(--mono); }
-.tabs a { color: rgba(238, 243, 241, 0.62); text-decoration: none; text-shadow: 0 0 10px rgba(11, 15, 14, 0.4); transition: color 0.15s ease; }
-.tabs a:hover, .tabs a[aria-current] { color: rgba(238, 243, 241, 0.95); }
+.tabs a { color: rgba(250, 250, 248, 0.8); text-decoration: none; text-shadow: 0 0 3px rgba(11, 15, 14, 0.7), 0 0 12px rgba(11, 15, 14, 0.65); transition: color 0.15s ease; }      /* a soft dark shade behind them, so they read over the brightest colours */
+.tabs a:hover, .tabs a[aria-current] { color: rgba(250, 250, 248, 1); }
 
 /* going from one page to the other (main.js sets "leaving" on the page being left and "arrived" on the one reached):
    the words fade out, then the next page's fade in, the ones under the strip coming up a little as they do.
@@ -214,7 +211,7 @@ h1 .ch { display: inline-block; will-change: transform; }
 /* its strip is as tall as the home page's (main.js passes that height on as --strip; until it knows it, the height here),
    and the page scrolls once the posts are long. A post's page (deets/NAME/index.html) is the same. */
 @media (min-width: 1040px) {
-  #deets #cover, #post #cover, #tool #cover, #resources #cover { flex: none; height: var(--strip, clamp(180px, 38vh, 400px)); }
+  #deets #cover, #post #cover, #tool #cover, #resources #cover { flex: none; height: var(--strip, clamp(160px, 30vh, 320px)); }
 }
 
 /* ------------------------------------------------------------------ a tool (deets/snippets/index.html) */

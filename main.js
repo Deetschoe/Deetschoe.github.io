@@ -52,7 +52,7 @@
     if (!el) return;
     const key = innerWidth + 'x' + innerHeight;
     let seen = {};
-    try { seen = JSON.parse(localStorage.getItem('strip-heights') || '{}') || {}; } catch (_) { /* no storage */ }
+    try { seen = JSON.parse(localStorage.getItem('strip-heights-2') || '{}') || {}; } catch (_) { /* no storage */ }
     if (home) {
       if (stacked.matches) return;
       const h = Math.round(el.getBoundingClientRect().height * 100) / 100;
@@ -60,7 +60,7 @@
       const keys = Object.keys(seen);
       if (keys.length > 20) delete seen[keys[0]];
       seen[key] = h;
-      try { localStorage.setItem('strip-heights', JSON.stringify(seen)); } catch (_) { /* no storage */ }
+      try { localStorage.setItem('strip-heights-2', JSON.stringify(seen)); } catch (_) { /* no storage */ }
     } else if (!stacked.matches && seen[key] > 0) root.style.setProperty('--strip', seen[key] + 'px');
     else root.style.removeProperty('--strip');
   }
