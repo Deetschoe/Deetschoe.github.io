@@ -191,6 +191,11 @@ h1 .ch { display: inline-block; will-change: transform; }
 .rows .val { font: 0.86em/1.5 var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* under the lists, apart from them: a grey sentence with the blog's name as an ordinary underlined link */
+/* the bio's resume lines: one row each, the name on the left, the proof in grey on the right */
+.bio .cv { margin: 0 0 1.1em; max-width: 36em; }
+.bio .cv li { padding: 0.18em 0; border-bottom: 1px solid var(--line); }
+.bio .cv .what { flex: 1; min-width: 0; color: var(--ink); }
+.bio .cv .val { white-space: normal; text-align: right; }
 .own { margin: 1.6em 0 0; color: var(--dim); text-wrap: balance; }
 .own a {
   white-space: nowrap;
