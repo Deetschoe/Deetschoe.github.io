@@ -20,6 +20,7 @@
 
   --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --serif: "Iowan Old Style", Charter, "Bitstream Charter", Georgia, serif;      /* a post's words: a book face, so it reads like writing */
 
   /* the size of the words in the lists (the paragraphs are a touch bigger: see .bio). On a wide screen main.js
      nudges it down a little, if it has to, so the whole page fits the window without scrolling. */
@@ -159,9 +160,12 @@ h1 .ch { display: inline-block; will-change: transform; }
 /* a link that sits back a little: greyer than the words round it */
 .bio a.quiet { color: #b9c1be; text-decoration-color: rgba(185, 193, 190, 0.38); }
 .bio a.quiet:hover { color: var(--ink); text-decoration-color: currentColor; }
-/* Curius: a soft grey mark behind the word, which turns light yellow under the mouse */
-.bio a.curius { padding: 0.1em 0.36em; border-radius: 4px; background: rgba(238, 243, 241, 0.13); text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
-.bio a.curius:hover { background: rgba(255, 226, 110, 0.3); color: #fff3bd; }
+/* Curius and Spotify: a soft grey mark behind the word, which turns the site's own brand colour under the mouse
+   (--m is that brand's exact hex; the mark shows it at 30% and the word in a pale tint of it) */
+.bio a.mark { padding: 0.1em 0.36em; border-radius: 4px; background: rgba(238, 243, 241, 0.13); text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
+.bio a.mark:hover { background: color-mix(in srgb, var(--m) 30%, transparent); color: color-mix(in srgb, var(--m) 30%, #fff); }
+.mark.curius { --m: #ffe600; }       /* Curius yellow */
+.mark.spotify { --m: #1ed760; }      /* Spotify green */
 
 /* ------------------------------------------------------------------ the two lists */
 
@@ -194,13 +198,82 @@ h1 .ch { display: inline-block; will-change: transform; }
 
 /* ------------------------------------------------------------------ the blog (deets/index.html) */
 
-/* the posts, from the top left, a row each */
-.posts { list-style: none; margin: 0; padding: 0; color: #b9c1be; }
+/* the posts, from the top left, a row each: the title, and its date in grey on the right */
+.posts { list-style: none; margin: 0; padding: 0; max-width: 36em; color: #b9c1be; }
+.posts li > a { color: var(--ink); }
 /* its strip is as tall as the home page's (main.js passes that height on as --strip; until it knows it, the height here),
-   and the page scrolls once the posts are long */
+   and the page scrolls once the posts are long. A post's page (deets/NAME/index.html) is the same. */
 @media (min-width: 1040px) {
-  #deets #cover { flex: none; height: var(--strip, clamp(180px, 38vh, 400px)); }
+  #deets #cover, #post #cover { flex: none; height: var(--strip, clamp(180px, 38vh, 400px)); }
 }
+
+/* ------------------------------------------------------------------ a post (deets/NAME/index.html) */
+
+/* plain paragraphs down the left in a book face, a comfortable line length, a blank line between them */
+.post { max-width: 37em; font: 1.15em/1.7 var(--serif); color: rgba(238, 243, 241, 0.9); }
+.post p { margin: 0 0 1.1em; text-wrap: pretty; }
+#post h1 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; }
+/* links: no colour of their own, just a faint underline that comes up white under the mouse */
+.post a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(238, 243, 241, 0.3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3.5px;
+  transition: text-decoration-color 0.15s ease;
+}
+.post a:hover { text-decoration-color: var(--ink); }
+/* a section heading: the same book face, a size up, with room above it */
+.post h2 { margin: 2.1em 0 0.6em; font: 500 1.28em/1.3 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+/* a picture: as wide as the words, left edge in line with them, a line in italics under it */
+.post figure { margin: 1.8em 0 2em; }
+.post img, .post video { display: block; width: 100%; height: auto; border-radius: 2px; }
+.post figcaption { margin-top: 0.6em; font-size: 0.82em; font-style: italic; color: var(--dim); }
+/* the photos sit in black and white under a faint, still grain, and come up in colour under the mouse
+   (on a phone, while they're in the middle of the screen: main.js) */
+.post figure { position: relative; }
+.post figure img, .post figure video { filter: grayscale(1) contrast(1.06) brightness(0.9); transition: filter 0.6s ease; }
+.post figure img:hover, .post figure video:hover, .post figure .lit { filter: none; }
+.post figure:not(:has(figcaption))::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: overlay; opacity: 0.35; transition: opacity 0.6s ease;
+}
+.post figure:hover::after, .post figure:has(.lit)::after { opacity: 0; }
+/* two pictures side by side (on a phone too: they're small enough) */
+.post .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.post .pair figcaption { grid-column: 1 / -1; }
+/* a tall picture (a poster) doesn't take the whole width */
+.post figure.tall { max-width: 17em; }
+.post figure.posters { max-width: 19em; }
+.post .pair.arm { grid-template-columns: 1.778fr 0.75fr; }   /* the wide arm clip and the tall chip photo, at the same height */      /* the two film posters at the end: small, side by side */
+.post .tall img { max-width: 17em; }
+/* a detour: set in from a thin line, a size down and a shade dimmer */
+.post .aside { margin: 1.7em 0; padding-left: 1.1em; border-left: 1px solid rgba(238, 243, 241, 0.2); font-size: 0.93em; color: rgba(238, 243, 241, 0.72); }
+.post .aside p:last-child { margin-bottom: 0; }
+/* a song to listen to: a small grey player (YouTube's own) with a quiet line beside it */
+.post .listen { display: flex; align-items: center; gap: 12px; margin: 1.2em 0 1.6em; }
+.post .listen iframe { flex: none; width: 120px; height: 68px; border: 0; border-radius: 4px; filter: grayscale(1); opacity: 0.85; transition: opacity 0.2s ease; }
+.post .listen iframe:hover { opacity: 1; }
+.post .listen p { margin: 0; max-width: 24em; font: 11px/1.6 var(--mono); color: var(--dim); }
+.post .listen p span { color: var(--ink); }
+/* a short list (the films at the end) */
+.post ul { margin: 0 0 1.1em; padding-left: 1.2em; }
+.post li { margin: 0 0 0.35em; }
+/* back to the blog, at the very end */
+.post .back { margin: 2.6em 0 0; font: 13px/1.5 var(--mono); }
+.post .back a { color: var(--dim); text-decoration: none; }
+.post .back a:hover { color: var(--ink); }
+/* where a picture will go, until it's there */
+.post .ph {
+  display: flex; flex-direction: column; justify-content: center; gap: 0.3em;
+  aspect-ratio: 3 / 2; margin: 1.8em 0 2em; padding: 1.4em;
+  border: 1px dashed rgba(238, 243, 241, 0.22); border-radius: 2px;
+  font: 0.8em/1.5 var(--sans); color: var(--dim);
+}
+.post .ph span { color: var(--ink); }
+.post .ph em { font: normal 0.86em/1.5 var(--mono); opacity: 0.75; }
+/* a note to myself: dashed and grey, so it can't be mistaken for the post. Take each one out before it goes live. */
+.post .note { font-family: var(--sans); padding: 0.7em 1em; border: 1px dashed rgba(238, 243, 241, 0.22); border-radius: 3px; font-size: 0.9em; color: var(--dim); }
 
 /* where the paragraphs have their full width they get a blank line between them and a little more room between
    their lines, which brings their last line about level with the last row of the lists (a narrower window wraps

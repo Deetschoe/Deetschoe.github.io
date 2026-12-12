@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- A post on the blog: dieter.sh/deets/neurons-in-a-garage/
+     Same frame as the blog (style.css and main.js, two folders up), its strip in grey.
+     The words are plain <p>s inside <article class="post">, in a book face. A link is an ordinary <a>: white, faintly underlined.
+     A picture: put the file in this folder's images/ and write
+       <figure><img src="images/NAME.jpg" alt="what it shows"><figcaption>optional words under it</figcaption></figure>
+     Two side by side: <figure class="pair"> with two <img>s. A poster or other tall one: <figure class="tall">.
+     A detour: <div class="aside"> round its <p>s. A <div class="ph"> marks where a picture still has to go.
+     A clip goes in the same way, in place of the <img>: <video src="images/NAME.mp4" poster="images/NAME.jpg" width=".." height=".." muted loop playsinline preload="none"></video>.
+     Photos and clips sit in black and white and light up (a clip plays) under the mouse, or mid-screen on a phone (style.css, main.js).
+     The pictures in images/ are stills from my own videos. They stay on this Mac (deploy.sh doesn't copy them).
+     A <p class="note"> is a note to myself: dashed and grey. Take each one out before this goes live. -->
+<html lang="en" data-tone="grey">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Neurons in a Garage · What's the Deets?</title>
+  <meta name="description" content="My 2026: a Victorian mansion in San Francisco, neurons in its garage, and a robot arm that broke itself in half.">
+  <meta name="theme-color" content="#0b0f0e">
+  <meta property="og:title" content="Neurons in a Garage">
+  <meta property="og:description" content="My 2026: a Victorian mansion in San Francisco, neurons in its garage, and a robot arm that broke itself in half.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../style.css">
+  <noscript><style>#gl { display: none !important; } #cover { background-image: var(--still-grey) !important; }</style></noscript>
+</head>
+<body>
+
+  <main id="post">
+
+    <header id="cover">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <nav class="tabs" aria-label="Pages">
+        <a href="../../">home</a>
+        <a href="../" aria-current="page">blog</a>
+      </nav>
+      <div class="title">
+        <h1>Neurons in a Garage</h1>
+        <p class="meta"><time datetime="2026-12-12">December 12, 2026</time></p>
+      </div>
+    </header>
+
+    <!-- ============================== the post ============================== -->
+    <article class="post">
+
+      <p>My 2026 started in a Victorian mansion in the middle of San Francisco, where I grew neurons in the garage, and by the end of the year I'd started <a href="https://www.vrtl.bio/" target="_blank" rel="noopener noreferrer">VrtlBio</a>. I'd never worked at a lab bench before this year. Somehow things fell into place.</p>
+
+      <div class="listen">
+        <iframe src="https://www.youtube-nocookie.com/embed/qYcoJpqCha4?rel=0" width="120" height="68" title="Nujabes, aruarian dance" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+        <p>Highly recommend listening to some <span>Nujabes</span> when you're trying to get work done.</p>
+      </div>
+
+      <h2>Japan and Taiwan</h2>
+
+      <p>Before all that, I spent the end of 2025 in Japan and Taiwan, from August to December. In Tokyo I was in a woodshop full of plywood, <a href="https://www.youtube.com/watch?v=kkbf092Los0&amp;t=68s" target="_blank" rel="noopener noreferrer">building arcade cabinets</a> and soldering their insides.</p>
+
+      <figure class="pair">
+        <img src="images/04-japan-soldering.jpg" width="638" height="360" alt="Me in a grey hoodie soldering at a wooden table" loading="lazy">
+        <img src="images/18-arcade-panel.jpg" width="1206" height="660" alt="A curved plywood side panel for an arcade cabinet" loading="lazy">
+      </figure>
+
+      <p>I stayed in a mostly empty room in Saitama, just north of Tokyo, and got around to other parts of Japan too, like Mount Takao and the area around Fuji.</p>
+
+      <figure class="pair">
+        <img src="images/20-room-night.jpg" width="1400" height="788" alt="My room in Saitama at night, city lights through the window" loading="lazy">
+        <img src="images/29-saitama-hall.jpg" width="960" height="540" alt="The big open hall in the same building in Saitama" loading="lazy">
+      </figure>
+
+      <figure>
+        <img src="images/10-fuji.jpg" width="960" height="540" alt="Mount Fuji across Lake Yamanaka, grass moving in the wind" loading="lazy">
+      </figure>
+
+      <p>Honestly, the end of 2025 was a low point. I'd spent that year testing ideas and not sticking with anything, doing residencies and staying at friends' hacker houses in San Francisco, and I came to Japan to figure it out. Near the end of the trip I still had no real direction. Feeling lonely, I flew to Taiwan last minute to see a friend. While I was there I made another last-minute trip: a two-hour bus ride up a mountain in the pouring rain to see the gift shops in Jiufen, where I ended up under the red lanterns. (The transit cards there are so cute.) Taipei, where I was staying that week, was really fun, and I loved the nightlife. Later that week, just before my flight, I went to the TSMC museum hoping to find silicon wafers. No luck, but it was still really fun seeing the chips and everything else.</p>
+
+      <p>My first Airbnb there had a hole in the wall about the size of a laptop, and the mosquito zapper only worked if you paid 66 Taiwan dollars (about $2) to turn the power on. I skipped it. I did not sleep well that night, but the morning was nice.</p>
+
+      <figure class="pair">
+        <img src="images/05-taiwan-lanterns.jpg" width="960" height="540" alt="Red lanterns along a street in Jiufen at night" loading="lazy">
+        <img src="images/06-taiwan-rain.jpg" width="960" height="540" alt="A street in Jiufen in the pouring rain" loading="lazy">
+      </figure>
+
+      <p>By the end of my time in Japan, things had turned around. I'd been to a science fair, talked with a few professors, and gotten really interested in BCIs and biology. I wanted to explore that field once I got back to San Francisco.</p>
+
+      <h2>The mansion</h2>
+
+      <p>After the holidays back home in South Carolina, I came back to San Francisco, and not long after, a friend connected me with someone starting a brain organoid company, working on Alzheimer's research and lab automation, in a top accelerator right in Hayes Valley. The founder focused on the company while I handled lab ops. The lab was the garage of a Victorian mansion in the middle of the city.</p>
+
+      <p>When I got there, the rooms upstairs were full of boxes on old patterned carpets, crates kept showing up on the sidewalk, and the garage was an empty room with a brick wall. The house itself was a lot: a stained-glass dome over the stairs, painted ceilings in the bedrooms, an old globe between two columns, and a roof you could climb out onto with a laptop at sunset. Apparently a few famous authors from the 1800s stayed there, which I thought was neat. Breakfast was at a round table by the bay windows.</p>
+
+      <figure class="pair">
+        <img src="images/36-mansion-workroom.jpg" width="711" height="533" alt="A workroom in the mansion: brick wall, a 3D printer, a desk and a yellow flammables cabinet" loading="lazy">
+        <img src="images/16-painted-ceiling.jpg" width="1400" height="1050" alt="A painted ceiling in the mansion" loading="lazy">
+      </figure>
+
+      <h2>The garage</h2>
+
+      <p>We had about two weeks to get every piece of equipment running, so we locked in. That meant calibrating instruments, tracking down suppliers, and at one point SSHing into a VIA Freeze Duo, a controlled-rate freezer that goes down to -100°C, to recover its password, because the password for that model isn't anywhere online.</p>
+
+      <figure class="pair">
+        <img src="images/34-incubators.jpg" width="540" height="960" alt="Two stacked incubators against the garage's brick wall" loading="lazy">
+        <video src="images/14-garage-after.mp4" poster="images/14-garage-after.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="The garage as a finished lab"></video>
+      </figure>
+
+      <p>Then we waited. The cells took about four weeks to arrive, which left two weeks until demo day to have living neurons on a chip. Weekends were hikes in the redwoods, sunrise on Mount Tam, and a lot of good food.</p>
+
+      <p>Oh yeah, during this time I also started experimenting with bioreactors and bioprinters, trying to make cheap hardware for lab automation. One was a spinner bioreactor for growing organoids.</p>
+
+      <figure class="pair">
+        <video src="images/33-bioreactor.mp4" poster="images/33-bioreactor.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="The spinner bioreactor I built, paddles turning in its wells"></video>
+        <img src="images/21-bioprinter-head.jpg" width="788" height="1400" alt="The bioprinter's print head, in my hand" loading="lazy">
+      </figure>
+
+      <p>I spent a night or two watching <a href="https://www.jove.com/" target="_blank" rel="noopener noreferrer">JoVE</a> and YouTube videos, then started planning the protocol. A friend from UC Berkeley came in on the first day to give advice, and I got some help in the lab learning pipetting and cell culture techniques. Within a week we had cells differentiating into neurons, and you could see their axons reaching out.</p>
+
+      <figure class="pair">
+        <img src="images/35-neurons.jpg" width="1050" height="1400" alt="Neurons under the microscope, a day before demo day, with their axons reaching out to each other" loading="lazy">
+        <img src="images/25-lab-selfie.jpg" width="1050" height="1400" alt="Me in the garage lab with someone who helped me learn the ropes" loading="lazy">
+      </figure>
+
+      <p>I'll spare you the full protocol. Once the cells had committed to becoming neurons and started reaching out to each other, I harvested them and seeded them onto a multi-electrode array (MEA), a MaxWell Biosystems MaxOne: a chip covered in thousands of tiny electrodes that pick up the electrical spikes neurons fire.</p>
+
+      <figure class="pair">
+        <img src="images/01-incubator.jpg" width="638" height="360" alt="Me in a lab coat and gloves opening the incubator" loading="lazy">
+        <img src="images/07-cells-in-a-flask.jpg" width="638" height="360" alt="Flasks of cells in the incubator" loading="lazy">
+      </figure>
+
+      <h2>Demo day</h2>
+
+      <p>Then we wrote a script that turned the chip's spiking into movement for a robot arm. When I say "we," I mean me and the team, and on the software side it was mostly them. They did great work.</p>
+
+      <p>The arm moved sporadically, and differently whenever the chip got shaken or something vibrated near it. Then it swung hard enough to break itself in half. A few other arms did pretty much the same. Demo day itself was March 23rd: a green-lit booth, a screen full of spike traces, two robot arms, and a parking ticket.</p>
+
+      <figure class="pair arm">
+        <video src="images/08-robot-arm.mp4" poster="images/08-robot-arm.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="The robot arm moving in front of a screen of the chip's spikes"></video>
+        <img src="images/26-chip-on-the-stairs.jpg" width="1050" height="1400" alt="Carrying the chip down the mansion's red-carpeted stairs" loading="lazy">
+      </figure>
+
+      <p>To get real data out of this, I'd rebuild the arm so it's better suited to experimenting with the cells, grow denser cultures and train them as they grow, or try an origami-style MEA that folds around a 3D organoid, which would need a new kind of material (there's an interesting <a href="https://patents.google.com/patent/US20240344014A1" target="_blank" rel="noopener noreferrer">Johns Hopkins patent application</a> on exactly that). But there's only so much you can do with two weeks and cells you waited a month for.</p>
+
+      <h2>The rest of the year</h2>
+
+      <p>Over the summer I helped procure equipment for a bigger lab space. Later on, I parted ways with the team. I stayed in San Francisco for a while, but I was missing my family, and coming back home to South Carolina worked out: it gave me room to focus on building my own wet lab for virtual cell challenges. I entered Arc Institute's <a href="https://virtualcellchallenge.org/" target="_blank" rel="noopener noreferrer">Virtual Cell Challenge</a> too. I placed around the top 100, which was a good first run. And at the end of 2026 I started VrtlBio, where we run new experiments on human cells as blind tests for models, then open source everything.</p>
+
+      <h2>What's next</h2>
+
+      <p>Taking it further, you'd want a model on top that uses vision to map the world and act in it. It's very early, but the use case I see is lightweight robots that run on a little living tissue instead of racks of chips, which could save entire grids' worth of electricity.</p>
+
+      <p>A side thought. Look at how much money is going into data centers right now, and I'm curious: in the next 30 to 40 years, how many humans versus humanoids will exist on planet Earth, or out among the stars? My bet is that one day there are more of them than us, spread across the galaxy, on ships and moons and planets we haven't named yet. They probably won't look human, and they won't be called humanoids either. Maybe synths, or starborn, or something nobody's thought of yet. Since so little tissue is needed, I'm partial to robo sapiens.</p>
+
+      <p>My prediction could be way off. It could be much sooner: I wouldn't doubt it if, in 10 years, that's already the case. Just look at what <a href="https://www.youtube.com/watch?v=3qHkcs3kG44&amp;t=1986s" target="_blank" rel="noopener noreferrer">Naval told Joe Rogan</a> in 2019: that an AI that can code as well as humans would be "endgame," and that we were "nowhere near close to general AI, not in our lifetimes." Five years later it went the other way.</p>
+
+      <p>Anyway, as 2026 wraps up, I hope everyone gets some rest and comes back ready for 2027. If you're not saying shit, ain't shit gonna happen. So lock in, boys.</p>
+
+      <p>If you want to watch some sci-fi around all this, check these out:</p>
+
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/The_Creation_of_the_Humanoids" target="_blank" rel="noopener noreferrer">The Creation of the Humanoids</a> (1962). Highly suggest.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Mickey_17" target="_blank" rel="noopener noreferrer">Mickey 17</a> (2025), which a friend recommended, and which may or may not have inspired some of this.</li>
+      </ul>
+
+      <!-- posters: The Creation of the Humanoids, Emerson Film Enterprises, public domain, from Wikimedia Commons (File:The_Creation_of_the_Humanoids_FilmPoster.jpeg); Mickey 17, Warner Bros., from Wikipedia (File:Mickey 17 film poster.png, fair use) -->
+      <figure class="pair posters">
+        <img src="images/09-creation-of-the-humanoids.jpg" width="657" height="1000" alt="Poster for The Creation of the Humanoids (1962)" loading="lazy">
+        <img src="images/30-mickey-17.jpg" width="255" height="378" alt="Poster for Mickey 17 (2025)" loading="lazy">
+      </figure>
+
+      <p>Oh, and check out <a href="https://curius.app/" target="_blank" rel="noopener noreferrer">Curius</a>, a cool bookmarking platform. Go bookmark some stuff. It takes a minute to sign up, and you're honestly missing out.</p>
+
+      <p class="back"><a href="../">← all posts</a></p>
+
+    </article>
+    <!-- ======================================================================= -->
+
+  </main>
+
+  <nav id="dock" aria-label="Links">
+    <span class="icons">
+      <a href="https://twitter.com/dieterzsh" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="https://github.com/Deetschoe" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+    </span>
+    <a class="mail" href="mailto:dieter@vrtl.bio">dieter@vrtl.bio</a>
+  </nav>
+
+  <script src="../../main.js" defer blocking="render"></script>
+</body>
+</html>

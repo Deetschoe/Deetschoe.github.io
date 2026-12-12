@@ -428,6 +428,31 @@
     setTimeout(() => { location.href = a.href; }, LEAVE);
     setTimeout(() => root.classList.remove('leaving'), 4000);      // (if the next page never came, the words come back)
   });
+  /* ------------------------------ a post's photos ------------------------------ */
+
+  /* They sit in black and white (style.css) and come up in colour under the mouse; a clip (a <video>) also plays,
+     silent and looping, until the mouse leaves. A phone has nothing to hover with, so there each one comes up in
+     colour (and a clip plays) while it's in the middle of the screen. A clip marked autoplay is a short loop that
+     always plays, like a GIF: it only gets the colour. */
+  const media = document.querySelectorAll('.post figure img, .post figure video');
+  const light = (el, on) => {
+    el.classList.toggle('lit', on);
+    if (el.tagName !== 'VIDEO' || el.autoplay) return;
+    if (on) { el.muted = true; el.play().catch(() => {}); } else el.pause();
+  };
+  if (matchMedia('(hover: none)').matches) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { for (const e of es) light(e.target, e.isIntersecting); }, { rootMargin: '-30% 0px -30% 0px' });
+      for (const el of media) io.observe(el);
+    }
+  } else {
+    for (const el of media) {
+      if (el.tagName !== 'VIDEO' || el.autoplay) continue;
+      el.addEventListener('mouseenter', () => light(el, true));
+      el.addEventListener('mouseleave', () => light(el, false));
+    }
+  }
+
   // Back or Forward to a page the browser kept whole: bring its words back, and carry the strip on the same way
   addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
