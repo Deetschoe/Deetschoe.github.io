@@ -119,9 +119,6 @@ h1 .ch { display: inline-block; will-change: transform; }
 .tabs { display: flex; gap: 1.5em; margin: 0 0 0.55em; font: 13px/1.5 var(--mono); }
 .tabs a { color: rgba(250, 250, 248, 0.8); text-decoration: none; text-shadow: 0 0 3px rgba(11, 15, 14, 0.7), 0 0 12px rgba(11, 15, 14, 0.65); transition: color 0.15s ease; }      /* a soft dark shade behind them, so they read over the brightest colours */
 .tabs a:hover, .tabs a[aria-current] { color: rgba(250, 250, 248, 1); }
-/* an inside page (a post, a resource): a way back up, in the strip's top left corner, shaded like the tabs so it reads on any colour */
-.up { position: absolute; z-index: 1; top: clamp(11px, 1.5vw, 22px); left: clamp(16px, 2vw, 30px); font: 13px/1.5 var(--mono); color: rgba(250, 250, 248, 0.8); text-decoration: none; text-shadow: 0 0 3px rgba(11, 15, 14, 0.7), 0 0 12px rgba(11, 15, 14, 0.65); transition: color 0.15s ease; }
-.up:hover { color: rgba(250, 250, 248, 1); }
 .tabs a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(250, 250, 248, 0.55); }
 
 /* going from one page to the other (main.js sets "leaving" on the page being left and "arrived" on the one reached):
