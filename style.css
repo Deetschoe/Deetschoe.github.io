@@ -246,7 +246,7 @@ h1 .ch { display: inline-block; will-change: transform; }
   transition: text-decoration-color 0.15s ease;
 }
 .tool .lede a:hover { text-decoration-color: currentColor; }
-.tool .updated { display: inline-block; margin-left: 0.3em; padding: 0.05em 0.5em; border-radius: 4px; background: rgba(238, 243, 241, 0.08); font: 12px/1.6 var(--mono); color: rgba(238, 243, 241, 0.62); white-space: nowrap; vertical-align: 0.1em; }      /* when the list last changed: a small grey tag after the line about it */
+.tool .updated { float: right; color: var(--dim); }      /* when the list last changed: just the date, at the bottom, across from the way back */
 /* the filter: words to type on the left, the groups on the right, a hairline under both */
 .tool .bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5em 1.6em; padding-bottom: 0.5em; border-bottom: 1px solid var(--line); }
 .tool .find { flex: 1 1 10em; min-width: 0; padding: 0.2em 0; border: 0; background: none; font: inherit; color: var(--ink); outline: none; }
