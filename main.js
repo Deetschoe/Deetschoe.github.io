@@ -481,45 +481,4 @@
     root.classList.add('arrived');
     resume(n);
   });
-
-  /* a resource folder of links: a small bar under its first line to share it.
-     "copy link" copies the page's address. "copy for your agent" copies a prompt to paste into any AI agent: every link
-     on the page, grouped, with a few words about each, and a note asking it to use them as context on the subject
-     for your project (it ends on "My project: " for you to fill in). */
-  const shelf = $('.tool .links') && $('.tool .lede');
-  if (shelf) {
-    const copy = async (text) => {
-      try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
-      const t = document.createElement('textarea');
-      t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
-      document.body.appendChild(t); t.select();
-      let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
-      t.remove(); return ok;
-    };
-    const page = location.origin + location.pathname;
-    const title = ($('h1') || {}).textContent || document.title;
-    function forAgent() {
-      const lines = [`Here are some resources from ${title} on Dieter Schoening's site (${page}). ${shelf.textContent.replace(/last updated.*$/i, '').trim()}`, ''];
-      for (const el of document.querySelectorAll('.tool .group-h, .tool .links li')) {
-        if (el.matches('.group-h')) { lines.push('', `${el.textContent.trim()}:`); continue; }
-        const a = el.querySelector('a'), d = (el.querySelector('.val') || {}).textContent || '';
-        lines.push(`- ${a.textContent.trim()}: ${a.href}${d.trim() ? ` (${d.trim()})` : ''}`);
-      }
-      lines.push('', `Use these as context on ${title.toLowerCase()} for my project: they're sites someone who works in this area found useful. When one fits what I'm doing, point me to it and say why, and open the site to check before you rely on it, since sites change. If none of them fit, say so, and tell me what you'd look at instead.`, '', 'My project: ');
-      return lines.join('\n').replace(/\n{3,}/g, '\n\n');
-    }
-    const bar = document.createElement('p');
-    bar.className = 'share';
-    bar.innerHTML = '<button type="button" data-do="link">copy link</button><button type="button" data-do="agent">copy for your agent</button>';
-    shelf.after(bar);
-    bar.addEventListener('click', async (e) => {
-      const b = e.target.closest('[data-do]');
-      if (!b) return;
-      const ok = await copy(b.dataset.do === 'link' ? page : forAgent());
-      const was = b.dataset.was || (b.dataset.was = b.textContent);
-      b.textContent = ok ? 'copied' : 'couldn\'t copy';
-      b.classList.add('done');
-      clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = was; b.classList.remove('done'); }, 1600);
-    });
-  }
 })();

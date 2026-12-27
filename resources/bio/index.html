@@ -9,6 +9,7 @@
   <title>Biology · Dieter Schoening</title>
   <meta name="description" content="What I&#x27;d send someone getting into biology from outside it, like I did.">
   <meta name="theme-color" content="#0b0f0e">
+  <meta name="darkreader-lock">      <!-- the site is already dark: keeps the Dark Reader extension from recolouring it -->
   <meta property="og:title" content="Biology">
   <meta property="og:description" content="What I&#x27;d send someone getting into biology from outside it, like I did.">
   <meta property="og:type" content="website">
@@ -16,7 +17,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../favicon/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../style.css?v=17">
+  <link rel="stylesheet" href="../../style.css?v=21">
   <noscript><style>#gl { display: none !important; } #cover { background-image: var(--still-grey) !important; }</style></noscript>
 </head>
 <body>
@@ -27,7 +28,6 @@
       <canvas id="gl" aria-hidden="true"></canvas>
       <div class="title">
         <h1>Biology</h1>
-        <p class="meta">a resource · free to take</p>
       </div>
       <nav class="tabs" aria-label="Pages">
         <a href="../../" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/></svg></a>
@@ -45,6 +45,7 @@
         <li><a href="https://undsci.berkeley.edu/" target="_blank" rel="noopener noreferrer">Understanding Science</a><span class="val">how science works, from Berkeley</span></li>
         <li><a href="https://www.stemcell.com/technical-resources.html" target="_blank" rel="noopener noreferrer">STEMCELL technical resources</a><span class="val">cell culture guides and protocols</span></li>
         <li><a href="https://sciencemap.eto.tech/?mode=map" target="_blank" rel="noopener noreferrer">Map of Science</a><span class="val">research fields as a map</span></li>
+        <li><a href="https://opencell.sf.czbiohub.org/" target="_blank" rel="noopener noreferrer">OpenCell</a><span class="val">3D images of where proteins sit in human cells</span></li>
         <li><a href="https://app.topology.vc/scientific-ai-map" target="_blank" rel="noopener noreferrer">Scientific Discovery AI Map</a><span class="val">companies doing AI for science</span></li>
       </ul>
 
@@ -52,6 +53,7 @@
       <ul class="rows links">
         <li><a href="https://openwetware.org/wiki/Protocols" target="_blank" rel="noopener noreferrer">OpenWetWare</a><span class="val">open lab protocols</span></li>
         <li><a href="https://www.protocols.io/view/generation-and-assembly-of-human-brain-region-spec-4r3l25jkjl1y/v1" target="_blank" rel="noopener noreferrer">Brain region-specific organoids</a><span class="val">organoid protocol on protocols.io</span></li>
+        <li><a href="https://generalcybernetics.substack.com/p/how-to-culture-neurons-for-beginners" target="_blank" rel="noopener noreferrer">How to Culture Neurons</a><span class="val">a beginner's guide, from a basement lab</span></li>
         <li><a href="https://www.nature.com/articles/s41467-024-46770-2" target="_blank" rel="noopener noreferrer">Benchtop mesoSPIM</a><span class="val">an open source light-sheet microscope</span></li>
       </ul>
 
@@ -63,6 +65,30 @@
         <li><a href="https://brain-map.org/our-research/gene-expression/transcriptional-landscape-of-the-brain" target="_blank" rel="noopener noreferrer">Allen Brain Map</a><span class="val">gene expression across the brain</span></li>
         <li><a href="https://neurotorium.org/tool/brain-atlas/" target="_blank" rel="noopener noreferrer">Neurotorium 3D Brain Atlas</a><span class="val">3D brain atlas</span></li>
         <li><a href="https://neuromodec.org/" target="_blank" rel="noopener noreferrer">Neuromodec</a><span class="val">neuromodulation devices and research</span></li>
+      </ul>
+
+      <h2 class="group-h" id="ai">AI for Biology</h2>
+      <ul class="rows links">
+        <li><a href="https://virtualcellchallenge.org/" target="_blank" rel="noopener noreferrer">Virtual Cell Challenge</a><span class="val">Arc's yearly contest to predict how cells respond</span></li>
+        <li><a href="https://pypi.org/project/arc-state/" target="_blank" rel="noopener noreferrer">State</a><span class="val">Arc Institute's virtual cell model</span></li>
+        <li><a href="https://arcinstitute.org/tools/pie" target="_blank" rel="noopener noreferrer">PIE</a><span class="val">Arc's perturbation tool</span></li>
+        <li><a href="https://pypi.org/project/helical/" target="_blank" rel="noopener noreferrer">Helical</a><span class="val">bio foundation models in one package</span></li>
+        <li><a href="https://toolome.bio/tools/zo-1/" target="_blank" rel="noopener noreferrer">Zo-1</a><span class="val">single-cell foundation model</span></li>
+        <li><a href="https://benchmarks.bio/" target="_blank" rel="noopener noreferrer">benchmarks.bio</a><span class="val">agent benchmarks on real bio data</span></li>
+        <li><a href="https://advances.edisonscientific.com/research/bixbench3-benchmarking-study-scale-computational-biology" target="_blank" rel="noopener noreferrer">BixBench3</a><span class="val">Edison's computational biology benchmark</span></li>
+        <li><a href="https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench" target="_blank" rel="noopener noreferrer">BioMysteryBench</a><span class="val">Anthropic's bioinformatics eval</span></li>
+        <li><a href="https://openai.com/index/introducing-genebench-pro/" target="_blank" rel="noopener noreferrer">GeneBench-Pro</a><span class="val">OpenAI's genomics benchmark</span></li>
+        <li><a href="https://www.terminal-bench-science.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench Science</a><span class="val">agents doing science in a terminal</span></li>
+        <li><a href="https://pavlovslist.com/" target="_blank" rel="noopener noreferrer">Pavlov&#x27;s List</a><span class="val">RL environment and data startups</span></li>
+        <li><a href="https://epoch.ai/trends" target="_blank" rel="noopener noreferrer">Epoch AI trends</a><span class="val">compute, data and model trends</span></li>
+      </ul>
+
+      <h2 class="group-h">Understanding AI</h2>
+      <ul class="rows links">
+        <li><a href="https://colah.github.io/" target="_blank" rel="noopener noreferrer">colah&#x27;s blog</a><span class="val">neural networks explained with pictures</span></li>
+        <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a><span class="val">the transformer paper</span></li>
+        <li><a href="https://ai-2027.com/" target="_blank" rel="noopener noreferrer">AI 2027</a><span class="val">a scenario for the next few years</span></li>
+        <li><a href="https://www.makingsoftware.com/chapters/how-is-data-stored" target="_blank" rel="noopener noreferrer">How is data stored?</a><span class="val">from Making Software</span></li>
       </ul>
 
       <h2 class="group-h">Good reads</h2>
@@ -82,7 +108,7 @@
         <li><a href="https://www.isscr.org/" target="_blank" rel="noopener noreferrer">ISSCR</a><span class="val">stem cell society and conference</span></li>
       </ul>
 
-      <p class="back"><a href="../">← all resources</a><span class="updated">Dec 12, 2026</span></p>
+      <p class="back"><a href="../">← all resources</a></p>
     </section>
 
   </main>
@@ -218,6 +244,6 @@
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   })();
   </script>
-  <script src="../../main.js?v=15" defer blocking="render"></script>
+  <script src="../../main.js?v=16" defer blocking="render"></script>
 </body>
 </html>
